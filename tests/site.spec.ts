@@ -212,7 +212,7 @@ test.describe('Page d’accueil', () => {
     for (const icon of data) {
       expect(icon.frames).toHaveLength(4);
       for (const frame of icon.frames) {
-        expect(frame).toHaveLength(5);
+        expect(frame).toHaveLength(7);
         for (const line of frame) {
           expect(Array.from(line)).toHaveLength(17);
         }
