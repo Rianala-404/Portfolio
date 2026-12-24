@@ -132,7 +132,8 @@ Créer un fichier dans `src/pages/` et l'envelopper avec `BaseLayout.astro` (tit
 - **Bande de clôture** : le contact et le pied de page reposent sur un fond encre adoucie (`#2E2A24`) avec un filet dégradé menthe → lilas → pêche. Les tokens sont remappés dans `.band` pour que les composants partagés (titres de section, note de statut) s'adaptent seuls.
 - **Typographie** : Newsreader pour les titres et le texte, IBM Plex Mono pour les labels, boutons, tags et ASCII.
 - **Rayons** : cartes, couvertures et images à 12 px ; boutons et pastilles en pilule.
-- **Prestations** : trois lignes éditoriales sans cadre (filet supérieur), avec numéro, titre, description en clair, livrables concrets séparés par des points, icône ASCII animée uniforme (17 × 7, 4 trames).
+- **Prestations** : trois lignes éditoriales sans cadre (filet supérieur), avec numéro, titre, description en clair, livrables concrets séparés par des points, icône ASCII animée uniforme (17 × 7, 4 trames). Sur mobile, le titre se place à gauche de l'icône (réduite à 12 px) et la description passe dessous en pleine largeur.
+- **Mobile** : menu en `<dialog>` avec options resserrées (24–26 px) et filets fins, terminal du hero complet (les 5 lignes tiennent de 320 à 1440 px grâce à une taille proportionnelle), journal avec illustration rangée en bas à droite de la carte, email jamais coupé sur deux lignes.
 - **Projets** : cartes en grille (une seule colonne centrée sur 760 px s'il n'y a qu'un projet, deux colonnes au-delà), couverture 16/10 optimisée, tags mono, titre serif. L'étude de cas reprend le langage éditorial : fil d'Ariane, grand titre, boutons démo/code, couverture pleine largeur, fiche projet à gauche (faits + résultat), prose Markdown à droite, bloc CTA contact et lien vers le projet suivant.
 - **En-tête** : fixée en haut de page, opaque (fond papier uni, filet bas), sans flou ni transparence.
 - **Note de disponibilité** : un astérisque menthe et une phrase en italique (`* Disponible à temps plein`), façon note de marge — pas de pastille à point clignotant.
@@ -163,7 +164,7 @@ pnpm test
 ```
 
 - `tests/site.spec.ts` : structure et métadonnées, thème clair unique (même système en sombre) et en-tête fixe opaque, trames ASCII animées (prestations, déroulé, bulle de message), stabilité du terminal pendant la frappe, FAQ, liens et ancres, absence de débordement horizontal de 320 à 1440 px, pages secondaires, absence de section Projets tant qu'aucun projet n'est publié, sans JavaScript, mouvement réduit, CSP et zéro requête tierce. *(Les pages Projets et étude de cas ont été vérifiées avec un projet de démonstration temporaire, non conservé dans le dépôt.)*
-- `tests/mobile.spec.ts` : menu mobile (focus, Échap, navigation), CTA contact, terminal compact à 320 px.
+- `tests/mobile.spec.ts` : menu mobile (focus, Échap, navigation, taille des options), CTA contact, terminal complet sans débordement à 320 px, prestations / journal / email sans casse à 320 et 390 px.
 - `tests/a11y.spec.ts` : axe-core (WCAG 2.2 AA) sur l'accueil, les mentions légales, la 404 et le menu mobile ouvert.
 
 Le serveur de test (`scripts/serve-dist.mjs`) sert `dist/` en appliquant `dist/_headers`, ce qui permet de tester la CSP réelle.

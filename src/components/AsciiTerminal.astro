@@ -3,16 +3,16 @@
 
 <div class="terminal" aria-hidden="true">
   <pre
-    class="terminal__art terminal__art--full"
+    class="terminal__art"
     data-terminal-full><span class="t-line"><span class="t-prompt">$</span> whoami</span><span class="t-line t-out t-out--lilac">rianala — développeur informatique</span><span class="t-line"><span class="t-prompt">$</span> cat mission.txt</span><span class="t-line t-out t-out--peach">des outils fiables, clairs et bien faits</span><span class="t-line"><span class="t-prompt">$</span> <span class="t-cursor" data-pausable></span></span></pre>
-  <pre
-    class="terminal__art terminal__art--compact"><span class="t-line"><span class="t-prompt">$</span> whoami</span><span class="t-line t-out t-out--lilac">rianala — développeur informatique</span><span class="t-line"><span class="t-prompt">$</span> <span class="t-cursor" data-pausable></span></span></pre>
 </div>
 
 <style is:global>
   .terminal {
+    --terminal-pad: clamp(16px, 2vw, 24px);
+
     position: relative;
-    padding-left: clamp(16px, 2vw, 24px);
+    padding-left: var(--terminal-pad);
     color: var(--ink);
     font-family: var(--font-mono);
   }
@@ -28,30 +28,28 @@
     background: linear-gradient(180deg, var(--mint) 0%, var(--lilac) 50%, var(--peach) 100%);
   }
 
+  /* Largeur fixée sur les 40 caractères de la ligne la plus longue (0,6em par caractère
+     en IBM Plex Mono) : le rail et le bloc ne bougent jamais pendant la frappe, et le
+     texte complet tient sur les écrans mobiles grâce à une taille proportionnelle. */
   .terminal__art {
     font: inherit;
-    font-size: clamp(0.75rem, 0.4rem + 0.65vw, 0.875rem);
+    font-size: clamp(0.6875rem, 2.7vw, 0.875rem);
+    font-size: clamp(
+      0.625rem,
+      calc((100vw - 2 * var(--gutter) - var(--terminal-pad)) / 24),
+      0.875rem
+    );
     font-weight: 500;
     line-height: 1.55;
     letter-spacing: 0;
     white-space: pre;
     user-select: none;
     overflow: visible;
-  }
-
-  /* Largeur fixée sur les 44 caractères de la ligne la plus longue (0,6em par caractère
-     en IBM Plex Mono) : le rail et le bloc ne bougent jamais pendant la frappe. */
-  .terminal__art--full {
-    inline-size: 26.4em;
+    inline-size: 24em;
     min-block-size: 7.75em;
   }
 
-  .terminal__art--compact {
-    display: none;
-    min-height: 4.65em;
-  }
-
-  html.js .terminal__art--full:not([data-ready='true']) {
+  html.js .terminal__art:not([data-ready='true']) {
     visibility: hidden;
   }
 
@@ -84,17 +82,6 @@
 
   .t-cursor[data-active='true'] {
     animation-play-state: running;
-  }
-
-  @media (max-width: 479px) {
-    .terminal__art--full {
-      display: none;
-    }
-
-    .terminal__art--compact {
-      display: block;
-      font-size: 0.75rem;
-    }
   }
 
   @keyframes term-caret {

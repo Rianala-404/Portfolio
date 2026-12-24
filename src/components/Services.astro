@@ -29,8 +29,9 @@ const { number } = Astro.props;
               {String(index + 1).padStart(2, '0')}
             </span>
 
+            <h3 class="service__title">{service.title}</h3>
+
             <div class="service__body">
-              <h3 class="service__title">{service.title}</h3>
               <p class="service__description">{service.description}</p>
               <ul class="service__items" role="list">
                 {service.items.map((item) => (
@@ -60,7 +61,9 @@ const { number } = Astro.props;
 
   .service {
     display: grid;
-    grid-template-areas: 'num body aside';
+    grid-template-areas:
+      'num title aside'
+      'num body aside';
     grid-template-columns: 3rem minmax(0, 1fr) auto;
     column-gap: 24px;
     align-items: start;
@@ -84,6 +87,7 @@ const { number } = Astro.props;
   }
 
   .service__title {
+    grid-area: title;
     font-size: clamp(1.375rem, 2.2vw, 1.75rem);
     font-weight: 600;
     line-height: 1.2;
@@ -117,7 +121,7 @@ const { number } = Astro.props;
     align-items: baseline;
   }
 
-  .service__items li::before {
+  .service__items li + li::before {
     content: '·';
     margin-right: 0.55em;
     color: var(--line-strong);
@@ -141,23 +145,40 @@ const { number } = Astro.props;
     .service {
       grid-template-areas:
         'num aside'
+        'title aside'
         'body body';
-      grid-template-columns: 2.25rem minmax(0, 1fr);
-      column-gap: 12px;
-      row-gap: 14px;
+      grid-template-columns: minmax(0, 1fr) auto;
+      column-gap: 16px;
+      row-gap: 0;
       padding-block: 26px;
     }
 
     .service__num {
-      padding-top: 0.35rem;
+      padding-top: 0;
+      font-size: 0.75rem;
+    }
+
+    .service__title {
+      margin-top: 0.4rem;
+      font-size: 1.375rem;
     }
 
     .service__description {
       max-width: none;
+      margin-top: 0;
+    }
+
+    .service__items {
+      margin-top: 0.85rem;
+    }
+
+    .service__body {
+      margin-top: 1rem;
     }
 
     .service__aside {
-      padding-top: 0;
+      --icon-size: 0.75rem;
+      padding-top: 4px;
     }
   }
 </style>

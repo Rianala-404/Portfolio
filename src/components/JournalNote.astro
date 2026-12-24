@@ -93,15 +93,30 @@ const updatedLabel = formatMonthYear(entry.data.date);
   @media (max-width: 767px) {
     .journal-card {
       grid-template-areas:
-        'art'
-        'body'
-        'meta';
-      grid-template-columns: minmax(0, 1fr);
+        'body body'
+        'meta art';
+      grid-template-columns: minmax(0, 1fr) auto;
+      column-gap: 16px;
+      row-gap: 1.25rem;
+      padding: 22px 20px;
+    }
+
+    .journal-card__body {
+      font-size: 1.0625rem;
+      line-height: 1.62;
     }
 
     .journal-card__art {
+      align-self: end;
       justify-self: end;
       padding-right: 0;
+    }
+
+    .journal-card__meta {
+      align-self: end;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.5rem;
     }
   }
 </style>

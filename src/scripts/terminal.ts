@@ -40,9 +40,8 @@ async function typePrompt(
 
 async function play(pre: HTMLPreElement): Promise<void> {
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const isCompactViewport = window.matchMedia('(max-width: 479px)').matches;
 
-  if (prefersReducedMotion || isCompactViewport) {
+  if (prefersReducedMotion) {
     pre.dataset.ready = 'true';
     return;
   }
