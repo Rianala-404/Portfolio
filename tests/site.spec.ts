@@ -28,6 +28,8 @@ test.describe('Page d’accueil', () => {
       /Sites et applications web, applications mobiles/,
     );
     expect((await metaDescription.getAttribute('content'))?.length ?? 0).toBeLessThanOrEqual(160);
+    const ogDescription = page.locator('meta[property="og:description"]');
+    expect((await ogDescription.getAttribute('content'))?.length ?? 0).toBeLessThanOrEqual(125);
 
     await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
       'href',

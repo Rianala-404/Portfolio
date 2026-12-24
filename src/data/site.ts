@@ -14,6 +14,8 @@ export const meta = {
   title: 'Rianala — Développeur & consultant informatique freelance',
   description:
     'Sites et applications web, applications mobiles, refonte et conseil informatique\u00a0: des outils numériques sur mesure. Disponible pour des missions freelance.',
+  socialDescription:
+    'Sites et applications web et mobiles, refonte et conseil\u00a0: des outils numériques sur mesure. Disponible à temps plein.',
   ogImage: '/og-default.png',
 } as const;
 

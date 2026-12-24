@@ -22,6 +22,7 @@ const {
 } = Astro.props;
 const siteOrigin = (Astro.site ?? new URL(site.url)).origin;
 const imageUrl = new URL(image, `${siteOrigin}/`).href;
+const socialDescription = description === meta.description ? meta.socialDescription : description;
 
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -80,7 +81,7 @@ const jsonLd = {
 <meta property="og:site_name" content={site.name} />
 <meta property="og:locale" content="fr_FR" />
 <meta property="og:title" content={title} />
-<meta property="og:description" content={description} />
+<meta property="og:description" content={socialDescription} />
 <meta property="og:url" content={canonical} />
 <meta property="og:image" content={imageUrl} />
 <meta property="og:image:width" content={String(imageWidth)} />
@@ -88,7 +89,7 @@ const jsonLd = {
 <meta property="og:image:alt" content={`${site.name} — ${site.role}`} />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content={title} />
-<meta name="twitter:description" content={description} />
+<meta name="twitter:description" content={socialDescription} />
 <meta name="twitter:image" content={imageUrl} />
 
 <script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd)}></script>
