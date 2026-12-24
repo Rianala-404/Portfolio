@@ -34,7 +34,7 @@ async function typePrompt(
 
   for (const character of text) {
     line.insertBefore(document.createTextNode(character), cursor);
-    await wait(42 + Math.random() * 22);
+    await wait(28 + Math.random() * 14);
   }
 }
 
@@ -49,7 +49,7 @@ async function play(pre: HTMLPreElement): Promise<void> {
 
   const fontReady: Promise<unknown> =
     'fonts' in document ? document.fonts.ready : Promise.resolve();
-  await Promise.race([fontReady, wait(900)]);
+  await Promise.race([fontReady, wait(700)]);
 
   pre.replaceChildren();
   pre.dataset.ready = 'true';
@@ -67,12 +67,12 @@ async function play(pre: HTMLPreElement): Promise<void> {
         break;
       }
       cursor.remove();
-      await wait(180);
+      await wait(120);
     } else {
       line.classList.add('t-out', `t-out--${token.color}`);
-      await wait(220);
+      await wait(140);
       line.textContent = token.text;
-      await wait(480);
+      await wait(300);
     }
   }
 }
