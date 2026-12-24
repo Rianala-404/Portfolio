@@ -39,8 +39,11 @@
     overflow: visible;
   }
 
+  /* Largeur fixée sur les 44 caractères de la ligne la plus longue (0,6em par caractère
+     en IBM Plex Mono) : le rail et le bloc ne bougent jamais pendant la frappe. */
   .terminal__art--full {
-    min-height: 7.75em;
+    inline-size: 26.4em;
+    min-block-size: 7.75em;
   }
 
   .terminal__art--compact {

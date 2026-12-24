@@ -10,7 +10,7 @@ syncPageVisibility();
 /* Animations CSS en boucle (curseur, tasse, fantôme…). */
 const pausables = document.querySelectorAll<HTMLElement>('[data-pausable]');
 
-/* Séquences d’images ASCII (icônes des prestations, enveloppe, tampon EOF, connecteur). */
+/* Séquences d’images ASCII (icônes des prestations, bulle de message, tampon EOF, connecteur). */
 const frameSets = Array.from(document.querySelectorAll<HTMLElement>('[data-frames]'));
 const activeFrames = new WeakSet<HTMLElement>();
 const frameTimers = new Map<HTMLElement, number>();

@@ -1,6 +1,6 @@
 ---
 import { contact, site } from '../data/site';
-import AsciiEnvelope from './AsciiEnvelope.astro';
+import AsciiMessage from './AsciiMessage.astro';
 import SectionHeader from './SectionHeader.astro';
 import StatusNote from './StatusNote.astro';
 
@@ -43,7 +43,7 @@ const mailtoHref = `mailto:${site.email}?subject=${encodeURIComponent(site.mailt
     </div>
 
     <div class="contact__art">
-      <AsciiEnvelope />
+      <AsciiMessage />
     </div>
   </div>
 </section>

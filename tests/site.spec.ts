@@ -119,14 +119,14 @@ test.describe('Page d’accueil', () => {
     expect(errors).toEqual([]);
   });
 
-  test('ASCII animés : les trames des prestations, du déroulé et de l’enveloppe défilent', async ({
+  test('ASCII animés : les trames des prestations, du déroulé et de la bulle de message défilent', async ({
     page,
   }) => {
     await page.goto('/');
 
     const firstIcon = page.locator('.icon-frames').first();
     const connector = page.locator('.process__connector');
-    const envelope = page.locator('.envelope');
+    const message = page.locator('.message-bubble');
 
     await firstIcon.scrollIntoViewIfNeeded();
     const iconBefore = await firstIcon.getAttribute('data-frame');
@@ -149,14 +149,43 @@ test.describe('Page d’accueil', () => {
       { timeout: 4_000 },
     );
 
-    await envelope.scrollIntoViewIfNeeded();
-    const envelopeBefore = await envelope.getAttribute('data-frame');
+    await message.scrollIntoViewIfNeeded();
+    const messageBefore = await message.getAttribute('data-frame');
     await page.waitForFunction(
-      (previous) => document.querySelector('.envelope')?.getAttribute('data-frame') !== previous,
-      envelopeBefore,
+      (previous) =>
+        document.querySelector('.message-bubble')?.getAttribute('data-frame') !== previous,
+      messageBefore,
       { timeout: 4_000 },
     );
-    await expect(envelope.locator('pre')).toHaveCount(4);
+    await expect(message.locator('pre')).toHaveCount(6);
+  });
+
+  test('terminal du hero : le rail et le bloc ne bougent pas pendant la frappe', async ({
+    page,
+  }) => {
+    await page.goto('/');
+
+    const boxOf = () =>
+      page.locator('.terminal').evaluate((element) => {
+        const rect = element.getBoundingClientRect();
+        return { x: rect.x, y: rect.y, width: rect.width, height: rect.height };
+      });
+
+    const before = await boxOf();
+    await page.waitForFunction(
+      () =>
+        document
+          .querySelector('[data-terminal-full]')
+          ?.textContent?.includes('des outils web fiables, clairs et bien faits') === true,
+      undefined,
+      { timeout: 9_000 },
+    );
+    const after = await boxOf();
+
+    expect(after.x).toBeCloseTo(before.x, 0);
+    expect(after.y).toBeCloseTo(before.y, 0);
+    expect(after.width).toBeCloseTo(before.width, 0);
+    expect(after.height).toBeCloseTo(before.height, 0);
   });
 
   test('FAQ : accordéon natif, une seule réponse ouverte', async ({ page }) => {

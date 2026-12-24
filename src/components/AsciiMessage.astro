@@ -1,0 +1,64 @@
+---
+import { renderAscii } from '../lib/ascii';
+
+/**
+ * Bulle de message qui s’écrit toute seule : « Bonjour, / j’ai un projet en tête /
+ * et si on en parlait ? ». Le curseur avance ligne par ligne, puis une étincelle
+ * s’allume une fois le message complet.
+ */
+const frames = [
+  `    {f}.---------------------------.{/}
+    {f}|{/}  {i}Bonjour,{/}{m}_{/}                {f}|{/}
+    {f}|{/}                           {f}|{/}
+    {f}|{/}                           {f}|{/}
+    {f}'---------------------------'{/}
+       {f}\\{/}
+        {f}'--.{/}`,
+  `    {f}.---------------------------.{/}
+    {f}|{/}  {i}Bonjour,{/}                 {f}|{/}
+    {f}|{/}  {i}j'ai un projet{/}{m}_{/}          {f}|{/}
+    {f}|{/}                           {f}|{/}
+    {f}'---------------------------'{/}
+       {f}\\{/}
+        {f}'--.{/}`,
+  `    {f}.---------------------------.{/}
+    {f}|{/}  {i}Bonjour,{/}                 {f}|{/}
+    {f}|{/}  {i}j'ai un projet en tête{/}{m}_{/}  {f}|{/}
+    {f}|{/}                           {f}|{/}
+    {f}'---------------------------'{/}
+       {f}\\{/}
+        {f}'--.{/}`,
+  `    {f}.---------------------------.{/}
+    {f}|{/}  {i}Bonjour,{/}                 {f}|{/}
+    {f}|{/}  {i}j'ai un projet en tête{/}   {f}|{/}
+    {f}|{/}  {i}et si on en{/}{m}_{/}             {f}|{/}
+    {f}'---------------------------'{/}
+       {f}\\{/}
+        {f}'--.{/}`,
+  `    {f}.---------------------------.{/} {p}*{/}
+    {f}|{/}  {i}Bonjour,{/}                 {f}|{/}
+    {f}|{/}  {i}j'ai un projet en tête{/}   {f}|{/}
+    {f}|{/}  {i}et si on en parlait ?{/}{m}_{/}   {f}|{/}
+    {f}'---------------------------'{/}
+       {f}\\{/}
+        {f}'--.{/}`,
+  `    {f}.---------------------------.{/} {p}+{/}
+    {f}|{/}  {i}Bonjour,{/}                 {f}|{/}
+    {f}|{/}  {i}j'ai un projet en tête{/}   {f}|{/}
+    {f}|{/}  {i}et si on en parlait ?{/}    {f}|{/}
+    {f}'---------------------------'{/}
+       {f}\\{/}
+        {f}'--.{/}`,
+];
+---
+
+<div class="ascii-frames message-bubble" data-frames data-frame-ms="1300" aria-hidden="true">
+  {frames.map((frame) => <pre set:html={renderAscii(frame)} />)}
+</div>
+
+<style>
+  .message-bubble {
+    font-size: clamp(0.75rem, 1.5vw, 1rem);
+    line-height: 1.1;
+  }
+</style>

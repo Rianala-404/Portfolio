@@ -112,11 +112,11 @@ Créer un fichier dans `src/pages/` et l'envelopper avec `BaseLayout.astro` (tit
 - **Note de disponibilité** : un astérisque menthe et une phrase en italique (`* Disponible à temps plein`), façon note de marge — pas de pastille à point clignotant.
 - **Lettrine** : le « J » d'À propos utilise `initial-letter: 3` (3 lignes, 2 sur mobile) avec un repli en `float` pour les navigateurs sans cette propriété.
 - **ASCII animés** : chaque motif est décoratif (`aria-hidden`), à largeur de caractères fixe.
-  - **Terminal du hero** : frappe unique, puis curseur clignotant.
+  - **Terminal du hero** : frappe unique, puis curseur clignotant. Largeur et hauteur sont réservées (44 caractères, 5 lignes) : le rail pastel ne bouge jamais pendant la frappe.
   - **Icônes des prestations** : trois petites scènes animées qui racontent leur carte — tableau de bord dont les barres grandissent (`Applications web sur mesure`), page vitrine qui s'écrit puis reçoit un clic (`Sites vitrines & landing pages`), page ancienne (`~~~`, v1) modernisée (`===`, v2) avec barre de progression (`Refonte, évolutions & maintenance`).
   - **Déroulé** : le connecteur `[01] … [04]` fait circuler la flèche active.
   - **Journal** : la vapeur de la tasse alterne deux images.
-  - **Contact** : l'enveloppe au sceau `( @ )` voit son « @ » se pencher et une étincelle s'allumer.
+  - **Contact** : une bulle de message s'écrit toute seule (« Bonjour, / j'ai un projet en tête / et si on en parlait ? ») avec un curseur, puis une étincelle s'allume.
   - **Pied de page** : `EOF` clignote comme un curseur dans son cadre.
   - **404** : le fantôme cligne des yeux.
 - **Moteur de trames** (`motion.ts`) : chaque série `[data-frames]` contient ses images dans des `<pre>` superposés ; le script fait défiler `data-frame` quand l'élément est visible, met en pause hors écran et quand l'onglet est caché, et fige tout avec `prefers-reduced-motion`. Sans JavaScript, la première image reste visible.
@@ -136,7 +136,7 @@ Créer un fichier dans `src/pages/` et l'envelopper avec `BaseLayout.astro` (tit
 pnpm test
 ```
 
-- `tests/site.spec.ts` : structure et métadonnées, thème clair unique (même système en sombre) et en-tête fixe opaque, trames ASCII animées (prestations, déroulé, enveloppe), FAQ, liens et ancres, absence de débordement horizontal de 320 à 1440 px, pages secondaires, sans JavaScript, mouvement réduit, CSP et zéro requête tierce.
+- `tests/site.spec.ts` : structure et métadonnées, thème clair unique (même système en sombre) et en-tête fixe opaque, trames ASCII animées (prestations, déroulé, bulle de message), stabilité du terminal pendant la frappe, FAQ, liens et ancres, absence de débordement horizontal de 320 à 1440 px, pages secondaires, sans JavaScript, mouvement réduit, CSP et zéro requête tierce.
 - `tests/mobile.spec.ts` : menu mobile (focus, Échap, navigation), CTA contact, terminal compact à 320 px.
 - `tests/a11y.spec.ts` : axe-core (WCAG 2.2 AA) sur l'accueil, les mentions légales, la 404 et le menu mobile ouvert.
 
