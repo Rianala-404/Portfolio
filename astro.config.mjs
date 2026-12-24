@@ -73,7 +73,7 @@ function cspJsonLdHashes() {
 
 // https://astro.build/config
 export default defineConfig({
-  site: 'https://rianala.dev',
+  site: 'https://rianala-portfolio.pages.dev',
   integrations: [sitemap(), cspJsonLdHashes()],
   build: {
     inlineStylesheets: 'never',

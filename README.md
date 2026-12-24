@@ -1,4 +1,4 @@
-# rianala.dev — portfolio de Rianala
+# Portfolio de Rianala — rianala-portfolio.pages.dev
 
 Site personnel de **Rianala**, développeur full-stack freelance. Une page éditoriale sur papier chaud, quelques motifs ASCII animés qui racontent chaque section — et beaucoup de blanc.
 
@@ -12,7 +12,7 @@ Site personnel de **Rianala**, développeur full-stack freelance. Une page édit
 - **Zéro framework client** : le JavaScript se limite au menu mobile, au moteur de trames ASCII et au terminal
 - **Polices auto-hébergées** : Newsreader (variable) et IBM Plex Mono, sous-ensemble latin (SIL OFL)
 - **Contenu** dans le dépôt : textes typés dans `src/data/site.ts`, note « En ce moment » en Markdown
-- **Cible d'hébergement** : Cloudflare Pages + Cloudflare Email Routing
+- **Hébergement** : Cloudflare Pages (offre gratuite, URL `*.pages.dev`, sans domaine personnalisé)
 - **Qualité** : Biome, `astro check`, Playwright, axe-core, CSP stricte
 
 ## Démarrage
@@ -46,8 +46,8 @@ public/
 ├─ _headers                 # En-têtes Cloudflare Pages (CSP, HSTS…)
 ├─ fonts/                   # Newsreader + IBM Plex Mono (woff2) et licences OFL
 ├─ scripts/boot.js          # Ajoute la classe `js` sur <html> avant le rendu
-├─ favicon.svg, favicon-32.png, apple-touch-icon.png, og-default.png
-└─ robots.txt
+└─ favicon.svg, favicon-32.png, apple-touch-icon.png, og-default.png
+   (robots.txt est généré par src/pages/robots.txt.ts)
 src/
 ├─ components/              # Sections (Hero, Services, Projects, Process…), StatusNote, motifs ASCII
 ├─ content/
@@ -62,7 +62,8 @@ src/
 │  ├─ index.astro
 │  ├─ mentions-legales.astro
 │  ├─ 404.astro
-│  └─ projets/[id].astro    # Étude de cas générée pour chaque projet publié
+│  ├─ projets/[id].astro    # Étude de cas générée pour chaque projet publié
+│  └─ robots.txt.ts         # robots.txt construit depuis l’URL du site
 ├─ scripts/
 │  ├─ motion.ts             # Trames ASCII, pause hors écran / onglet caché, mouvement réduit
 │  └─ terminal.ts           # Frappe du terminal du hero
@@ -165,22 +166,29 @@ pnpm test
 
 Le serveur de test (`scripts/serve-dist.mjs`) sert `dist/` en appliquant `dist/_headers`, ce qui permet de tester la CSP réelle.
 
-## Déploiement (Cloudflare Pages)
+## Déploiement gratuit (Cloudflare Pages)
 
-1. Pousser le dépôt sur GitHub (`Rianala-404/Portfolio`).
-2. Dans Cloudflare Pages : créer un projet connecté au dépôt.
-   - Commande de build : `pnpm build`
-   - Répertoire de sortie : `dist`
-   - Version de Node : 24 (lue depuis `.node-version`) ; au besoin, définir `NODE_VERSION=24.24.0` et `PNPM_VERSION=12.30.1` dans les variables d'environnement du projet.
-3. Domaine personnalisé : `rianala.dev` (DNS chez Cloudflare, HTTPS automatique, redirection `www` → apex).
-4. Email : Cloudflare Email Routing, `contact@rianala.dev` redirigé vers la boîte personnelle.
-5. Au lancement : Search Console + Bing Webmaster (sitemap `https://rianala.dev/sitemap-index.xml`), test des cartes Open Graph.
+Le site est prévu pour être hébergé **gratuitement** sur Cloudflare Pages, sans domaine personnalisé : URL de production `https://rianala-portfolio.pages.dev`.
 
-### À compléter avant la mise en ligne
+1. Le dépôt `Rianala-404/Portfolio` est poussé sur GitHub (`main`).
+2. Dans le tableau de bord Cloudflare : **Workers & Pages → Create → Pages → Connect to Git**, puis autoriser l’accès au dépôt `Rianala-404/Portfolio`.
+3. Réglages du projet :
+   - **Project name** : `rianala-portfolio` (donne l’URL `https://rianala-portfolio.pages.dev`)
+   - **Production branch** : `main`
+   - **Framework preset** : `Astro`
+   - **Build command** : `pnpm build`
+   - **Build output directory** : `dist`
+   - **Variables d’environnement** : `NODE_VERSION=24.24.0` et `PNPM_VERSION=12.30.1` (le lockfile est généré avec pnpm 12, or l’image Cloudflare utilise pnpm 10 par défaut).
+4. Chaque `git push` sur `main` redéploie automatiquement ; chaque pull request obtient une préversion gratuite.
+5. Email de contact : adresse Gmail dédiée `mamitiana.rianalaa@gmail.com` (pas d’alias de domaine).
+6. Après mise en ligne : vérifier l’accueil, `/mentions-legales/`, une URL inexistante (404) et le lien email ; optionnellement Search Console / Bing (ajouter `https://rianala-portfolio.pages.dev`, envoyer `https://rianala-portfolio.pages.dev/sitemap-index.xml`) et tester la carte Open Graph (LinkedIn Post Inspector, opengraph.xyz).
 
-- **Mentions légales** : à jour (Madagascar, activité non encore immatriculée, aucune adresse postale publiée). À compléter dans `src/data/site.ts` → `legal` dès l'immatriculation (numéro d'identification, adresse si nécessaire).
-- Réserver `rianala.dev` et configurer Cloudflare Pages, Cloudflare Email Routing et Search Console.
-- Pousser les commits sur GitHub.
+**Coût : 0 €** — GitHub public, GitHub Actions, Cloudflare Pages, email gratuit, aucune analytics. Un domaine personnalisé (`rianala.dev`) reste une option payante plus tard : il suffira de l’ajouter dans Pages, de mettre à jour `site` (`astro.config.mjs`), `site.url` (`src/data/site.ts`) et les tests ; `robots.txt` et le sitemap suivent automatiquement.
+
+### À vérifier avant la mise en ligne
+
+- **Mentions légales** : à jour (Madagascar, activité non encore immatriculée, aucune adresse postale publiée). À compléter dans `src/data/site.ts` → `legal` dès l’immatriculation (numéro d’identification, adresse si nécessaire).
+- Vérifier que le build Cloudflare passe et que l’URL `rianala-portfolio.pages.dev` est bien la bonne.
 
 ## Licence
 

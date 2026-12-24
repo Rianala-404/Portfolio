@@ -30,12 +30,12 @@ test.describe('Page d’accueil', () => {
 
     await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
       'href',
-      'https://rianala.dev/',
+      'https://rianala-portfolio.pages.dev/',
     );
     await expect(page.locator('script[type="application/ld+json"]')).toHaveCount(1);
     await expect(page.locator('meta[property="og:image"]')).toHaveAttribute(
       'content',
-      'https://rianala.dev/og-default.png',
+      'https://rianala-portfolio.pages.dev/og-default.png',
     );
 
     for (const id of [
@@ -224,9 +224,9 @@ test.describe('Page d’accueil', () => {
       [...document.querySelectorAll('a[href^="mailto:"]')].map((link) => link.getAttribute('href')),
     );
     expect(mailtoLinks).toContain(
-      'mailto:contact@rianala.dev?subject=Bonjour%20Rianala%2C%20parlons%20de%20mon%20projet',
+      'mailto:mamitiana.rianalaa@gmail.com?subject=Bonjour%20Rianala%2C%20parlons%20de%20mon%20projet',
     );
-    expect(mailtoLinks).toContain('mailto:contact@rianala.dev');
+    expect(mailtoLinks).toContain('mailto:mamitiana.rianalaa@gmail.com');
 
     await expect(page.locator('.site-footer a[href*="github.com"]')).toHaveAttribute(
       'href',
@@ -253,7 +253,7 @@ test.describe('Page d’accueil', () => {
     await expect(page.locator('h1')).toHaveText('Mentions légales');
     await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
       'href',
-      'https://rianala.dev/mentions-legales/',
+      'https://rianala-portfolio.pages.dev/mentions-legales/',
     );
 
     response = await page.goto('/404.html');

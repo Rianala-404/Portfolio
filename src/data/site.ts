@@ -1,8 +1,8 @@
 export const site = {
   name: 'Rianala',
   role: 'Développeur full-stack freelance',
-  url: 'https://rianala.dev',
-  email: 'contact@rianala.dev',
+  url: 'https://rianala-portfolio.pages.dev',
+  email: 'mamitiana.rianalaa@gmail.com',
   mailtoSubject: 'Bonjour Rianala, parlons de mon projet',
   availability: 'Disponible à temps plein',
   pricing: 'Missions sur devis',
@@ -237,7 +237,7 @@ export const legal = {
       paragraphs: [
         'ANDRIAMANANTENA Mamitiana Rianala, développeur full-stack freelance.',
         'Résidant à Madagascar. Activité professionnelle non encore immatriculée à ce jour : aucun numéro d’identification d’entreprise n’est disponible. Ces mentions seront complétées dès l’immatriculation.',
-        'Contact : contact@rianala.dev (aucune adresse postale n’est publiée).',
+        'Contact : mamitiana.rianalaa@gmail.com (aucune adresse postale n’est publiée).',
       ],
     },
     {
@@ -259,7 +259,7 @@ export const legal = {
     {
       title: 'Données personnelles',
       paragraphs: [
-        'Ce site ne dépose aucun cookie et ne collecte aucune donnée de navigation. Les messages envoyés par email servent uniquement à répondre à la demande et ne sont jamais transmis à des tiers. Pour exercer vos droits d’accès, de rectification ou de suppression : contact@rianala.dev.',
+        'Ce site ne dépose aucun cookie et ne collecte aucune donnée de navigation. Les messages envoyés par email servent uniquement à répondre à la demande et ne sont jamais transmis à des tiers. Pour exercer vos droits d’accès, de rectification ou de suppression : mamitiana.rianalaa@gmail.com.',
       ],
     },
   ],
