@@ -1,0 +1,176 @@
+---
+import { contact, site } from '../data/site';
+import AsciiEnvelope from './AsciiEnvelope.astro';
+import SectionHeader from './SectionHeader.astro';
+
+interface Props {
+  number: string;
+}
+
+const { number } = Astro.props;
+const mailtoHref = `mailto:${site.email}?subject=${encodeURIComponent(site.mailtoSubject)}`;
+---
+
+<section id="contact" class="contact band" aria-labelledby="contact-title">
+  <div class="container contact__grid">
+    <div class="contact__content">
+      <SectionHeader
+        number={number}
+        label={contact.label}
+        title={contact.title}
+        titleId="contact-title"
+        accent="peach"
+        large
+      />
+
+      <p class="contact__body">{contact.body}</p>
+
+      <p class="contact__email-row">
+        <a class="contact__email" href={mailtoHref}>
+          <span class="contact__email-text">{site.email}</span>
+          <span class="contact__email-arrow" aria-hidden="true">→</span>
+        </a>
+      </p>
+
+      <p class="contact__status">
+        <span class="status-pill">
+          <span class="status-pill__dot" data-pausable></span>{site.availability}
+        </span>
+        <span class="contact__status-note mono">{site.pricing}</span>
+      </p>
+
+      <p class="contact__note">{contact.robotNote}</p>
+    </div>
+
+    <div class="contact__art">
+      <AsciiEnvelope />
+    </div>
+  </div>
+</section>
+
+<style>
+  .contact {
+    position: relative;
+    padding-top: clamp(72px, 9vw, 128px);
+    padding-bottom: clamp(56px, 7vw, 96px);
+  }
+
+  .contact::before {
+    content: '';
+    position: absolute;
+    inset: 0 0 auto;
+    block-size: 3px;
+    background: linear-gradient(90deg, var(--mint) 0%, var(--lilac) 50%, var(--peach) 100%);
+  }
+
+  .contact__grid {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    align-items: center;
+    column-gap: 24px;
+  }
+
+  .contact__content {
+    grid-column: 1 / span 7;
+  }
+
+  .contact__art {
+    grid-column: 9 / -1;
+    justify-self: center;
+  }
+
+  .contact__body {
+    max-width: 46ch;
+    margin-top: 1.5rem;
+    color: var(--ink-soft);
+    font-size: 1.0625rem;
+    line-height: 1.65;
+  }
+
+  .contact__email-row {
+    margin-top: 2rem;
+  }
+
+  .contact__email {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.35em;
+    max-width: 100%;
+    color: var(--ink);
+    font-family: var(--font-serif);
+    font-size: var(--text-email);
+    font-style: italic;
+    font-weight: 500;
+    line-height: 1.15;
+    text-decoration: underline;
+    text-decoration-color: var(--mint-text);
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 0.16em;
+    overflow-wrap: anywhere;
+    transition:
+      text-decoration-color var(--dur-fast) var(--ease-out),
+      text-decoration-thickness var(--dur-fast) var(--ease-out);
+  }
+
+  .contact__email:hover {
+    text-decoration-color: var(--peach-text);
+    text-decoration-thickness: 2px;
+  }
+
+  .contact__email-arrow {
+    display: inline-block;
+    color: var(--peach-text);
+    font-family: var(--font-mono);
+    font-size: 0.55em;
+    font-style: normal;
+    font-weight: 500;
+    text-decoration: none;
+    transition: transform var(--dur-fast) var(--ease-out);
+  }
+
+  .contact__email:hover .contact__email-arrow {
+    transform: translateX(4px);
+  }
+
+  .contact__status {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.65rem 1rem;
+    margin-top: 1.75rem;
+  }
+
+  .contact__status-note {
+    color: var(--ink-soft);
+    font-size: 0.75rem;
+    font-weight: 500;
+    line-height: 1.5;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .contact__status-note::before {
+    content: '·';
+    margin-right: 0.55em;
+    color: var(--line-strong);
+  }
+
+  .contact__note {
+    margin-top: 1.1rem;
+    color: var(--ink-soft);
+    font-size: 1.0625rem;
+    font-style: italic;
+    line-height: 1.55;
+  }
+
+  @media (max-width: 900px) {
+    .contact__content,
+    .contact__art {
+      grid-column: 1 / -1;
+    }
+
+    .contact__art {
+      margin-top: 2.25rem;
+    }
+  }
+</style>

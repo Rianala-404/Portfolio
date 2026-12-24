@@ -1,0 +1,77 @@
+---
+import { legal, site } from '../data/site';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const title = `Mentions légales — ${site.name}`;
+const description =
+  'Mentions légales et informations sur les données personnelles du site de Rianala, développeur full-stack freelance.';
+---
+
+<BaseLayout title={title} description={description}>
+  <section class="section legal" aria-labelledby="legal-title">
+    <div class="container">
+      <p class="mono-label legal__eyebrow">Informations</p>
+      <h1 class="legal__title" id="legal-title">Mentions légales</h1>
+
+      <div class="legal__prose">
+        {
+          legal.sections.map((section) => (
+            <section class="legal__section">
+              <h2>{section.title}</h2>
+              {section.paragraphs.map((paragraph) => (
+                <p>{paragraph}</p>
+              ))}
+            </section>
+          ))
+        }
+        <p class="legal__updated mono">Dernière mise à jour : {legal.updated}</p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .legal__eyebrow {
+    color: var(--ink-soft);
+  }
+
+  .legal__title {
+    margin-top: 1rem;
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    font-weight: 500;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+  }
+
+  .legal__prose {
+    max-width: 68ch;
+    margin-top: clamp(40px, 5vw, 64px);
+  }
+
+  .legal__section + .legal__section {
+    margin-top: 2.25rem;
+  }
+
+  .legal__section h2 {
+    font-size: 1.5rem;
+    font-weight: 500;
+    line-height: 1.25;
+    letter-spacing: -0.01em;
+  }
+
+  .legal__section p {
+    margin-top: 0.65rem;
+    color: var(--ink-soft);
+    font-size: 1.0625rem;
+    line-height: 1.65;
+  }
+
+  .legal__updated {
+    margin-top: 3rem;
+    color: var(--ink-soft);
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+</style>

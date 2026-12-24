@@ -1,0 +1,66 @@
+---
+import { aboutIntro, aboutParagraphs } from '../data/site';
+import SectionHeader from './SectionHeader.astro';
+
+interface Props {
+  number: string;
+}
+
+const { number } = Astro.props;
+---
+
+<section id="a-propos" class="section about" aria-labelledby="a-propos-title">
+  <div class="container">
+    <SectionHeader
+      number={number}
+      label={aboutIntro.label}
+      title={aboutIntro.title}
+      titleId="a-propos-title"
+      accent="peach"
+    />
+
+    <div class="about__grid">
+      <div class="about__prose prose">
+        {aboutParagraphs.map((paragraph) => <p>{paragraph}</p>)}
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .about__grid {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: 24px;
+  }
+
+  .about__prose {
+    grid-column: 1 / span 7;
+    font-size: 1.125rem;
+    line-height: 1.65;
+  }
+
+  .about__prose > p:first-of-type::first-letter {
+    float: left;
+    padding-top: 0.08em;
+    padding-right: 0.08em;
+    color: var(--ink);
+    font-size: 4.5em;
+    font-style: italic;
+    font-weight: 400;
+    line-height: 0.78;
+  }
+
+  @media (max-width: 1023px) {
+    .about__prose {
+      grid-column: 1 / -1;
+      max-width: 65ch;
+    }
+  }
+
+  @media (max-width: 559px) {
+    .about__prose > p:first-of-type::first-letter {
+      font-size: 3.4em;
+    }
+  }
+</style>

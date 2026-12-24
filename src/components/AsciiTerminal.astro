@@ -1,0 +1,112 @@
+---
+---
+
+<div class="terminal" aria-hidden="true">
+  <pre
+    class="terminal__art terminal__art--full"
+    data-terminal-full><span class="t-line"><span class="t-prompt">$</span> whoami</span><span class="t-line t-out t-out--lilac">rianala — développeur full-stack</span><span class="t-line"><span class="t-prompt">$</span> cat mission.txt</span><span class="t-line t-out t-out--peach">des outils web fiables, clairs et bien faits</span><span class="t-line"><span class="t-prompt">$</span> <span class="t-cursor" data-pausable></span></span></pre>
+  <pre
+    class="terminal__art terminal__art--compact"><span class="t-line"><span class="t-prompt">$</span> whoami</span><span class="t-line t-out t-out--lilac">rianala — full-stack</span><span class="t-line"><span class="t-prompt">$</span> <span class="t-cursor" data-pausable></span></span></pre>
+</div>
+
+<style is:global>
+  .terminal {
+    position: relative;
+    padding-left: clamp(16px, 2vw, 24px);
+    color: var(--ink);
+    font-family: var(--font-mono);
+  }
+
+  .terminal::before {
+    content: '';
+    position: absolute;
+    top: 2px;
+    bottom: 2px;
+    left: 0;
+    inline-size: 3px;
+    border-radius: 999px;
+    background: linear-gradient(180deg, var(--mint) 0%, var(--lilac) 50%, var(--peach) 100%);
+  }
+
+  .terminal__art {
+    font: inherit;
+    font-size: clamp(0.75rem, 0.4rem + 0.65vw, 0.875rem);
+    font-weight: 500;
+    line-height: 1.55;
+    letter-spacing: 0;
+    white-space: pre;
+    user-select: none;
+    overflow: visible;
+  }
+
+  .terminal__art--full {
+    min-height: 7.75em;
+  }
+
+  .terminal__art--compact {
+    display: none;
+    min-height: 4.65em;
+  }
+
+  html.js .terminal__art--full:not([data-ready='true']) {
+    visibility: hidden;
+  }
+
+  .t-line {
+    display: block;
+  }
+
+  .t-prompt {
+    color: var(--mint-text);
+  }
+
+  .t-out--lilac {
+    color: var(--lilac-text);
+  }
+
+  .t-out--peach {
+    color: var(--peach-text);
+  }
+
+  .t-cursor {
+    display: inline-block;
+    inline-size: 0.55em;
+    block-size: 1em;
+    margin-left: 0.15em;
+    vertical-align: -0.16em;
+    background-color: var(--mint);
+    animation: term-caret 1.1s steps(1, end) infinite;
+    animation-play-state: paused;
+  }
+
+  .t-cursor[data-active='true'] {
+    animation-play-state: running;
+  }
+
+  @media (max-width: 479px) {
+    .terminal__art--full {
+      display: none;
+    }
+
+    .terminal__art--compact {
+      display: block;
+      font-size: 0.75rem;
+    }
+  }
+
+  @keyframes term-caret {
+    0%,
+    50% {
+      opacity: 1;
+    }
+
+    50.01%,
+    100% {
+      opacity: 0;
+    }
+  }
+</style>
+
+<script>
+  import '../scripts/terminal';
+</script>

@@ -1,0 +1,76 @@
+---
+---
+
+<div class="ghost ascii" aria-hidden="true" data-pausable>
+  <pre class="ghost__frame ghost__frame--open">    .-"""-.
+   /       \
+  |  <span class="ghost__eyes">o   o</span>  |
+  |    <span class="ghost__mouth">^</span>    |
+   \  <span class="ghost__mouth">'-'</span>  /
+    '-----'</pre>
+  <pre class="ghost__frame ghost__frame--blink">    .-"""-.
+   /       \
+  |  <span class="ghost__eyes">-   -</span>  |
+  |    <span class="ghost__mouth">^</span>    |
+   \  <span class="ghost__mouth">'-'</span>  /
+    '-----'</pre>
+</div>
+
+<style>
+  .ghost {
+    display: inline-grid;
+    color: var(--lilac-text);
+    font-family: var(--font-mono);
+    font-size: clamp(0.875rem, 4vw, 1.5rem);
+    font-weight: 500;
+    line-height: 1.12;
+    letter-spacing: 0;
+    user-select: none;
+  }
+
+  .ghost__frame {
+    grid-area: 1 / 1;
+    font: inherit;
+    white-space: pre;
+  }
+
+  .ghost__eyes {
+    color: var(--mint-text);
+  }
+
+  .ghost__mouth {
+    color: var(--peach-text);
+  }
+
+  .ghost__frame--blink {
+    opacity: 0;
+    animation: ghost-blink 4s steps(1, end) infinite;
+    animation-play-state: paused;
+  }
+
+  .ghost[data-active='true'] .ghost__frame--blink {
+    animation-play-state: running;
+  }
+
+  @keyframes ghost-blink {
+    0% {
+      opacity: 0;
+    }
+
+    95.5% {
+      opacity: 0;
+    }
+
+    96% {
+      opacity: 1;
+    }
+
+    99.5% {
+      opacity: 1;
+    }
+
+    100% {
+      opacity: 0;
+    }
+  }
+</style>

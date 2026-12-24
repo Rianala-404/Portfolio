@@ -1,0 +1,108 @@
+---
+import { type CollectionEntry, render } from 'astro:content';
+import { journalIntro } from '../data/site';
+import { formatMonthYear } from '../lib/content';
+import AsciiCoffee from './AsciiCoffee.astro';
+import SectionHeader from './SectionHeader.astro';
+
+interface Props {
+  entry: CollectionEntry<'journal'>;
+  number: string;
+}
+
+const { entry, number } = Astro.props;
+const { Content } = await render(entry);
+const updatedLabel = formatMonthYear(entry.data.date);
+---
+
+<section id="journal" class="section section--journal" aria-labelledby="journal-title">
+  <div class="container">
+    <SectionHeader
+      number={number}
+      label={journalIntro.label}
+      title={journalIntro.title}
+      titleId="journal-title"
+      accent="lilac"
+    />
+
+    <div class="journal-card">
+      <div class="journal-card__body prose">
+        <Content />
+      </div>
+
+      <div class="journal-card__art">
+        <AsciiCoffee />
+      </div>
+
+      <div class="journal-card__meta">
+        <span class="status-pill">
+          <span class="status-pill__dot" data-pausable></span>{entry.data.statut}
+        </span>
+        <p class="journal-card__updated mono">Dernière mise à jour : {updatedLabel}</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .journal-card {
+    display: grid;
+    grid-template-areas:
+      'body art'
+      'meta art';
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: start;
+    column-gap: clamp(24px, 4vw, 48px);
+    row-gap: 1.5rem;
+    padding: clamp(24px, 4vw, 40px);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-card);
+    background-color: var(--surface);
+  }
+
+  .journal-card__body {
+    grid-area: body;
+    max-width: 65ch;
+    font-size: 1.125rem;
+    line-height: 1.65;
+  }
+
+  .journal-card__art {
+    grid-area: art;
+    align-self: center;
+    justify-self: end;
+    padding-right: clamp(0px, 2vw, 16px);
+  }
+
+  .journal-card__meta {
+    grid-area: meta;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem 1.25rem;
+  }
+
+  .journal-card__updated {
+    color: var(--ink-soft);
+    font-size: 0.75rem;
+    font-weight: 500;
+    line-height: 1.5;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  @media (max-width: 767px) {
+    .journal-card {
+      grid-template-areas:
+        'art'
+        'body'
+        'meta';
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .journal-card__art {
+      justify-self: end;
+      padding-right: 0;
+    }
+  }
+</style>

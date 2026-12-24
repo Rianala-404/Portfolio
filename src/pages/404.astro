@@ -1,0 +1,73 @@
+---
+import AsciiGhost from '../components/AsciiGhost.astro';
+import { site } from '../data/site';
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title={`Page introuvable (404) — ${site.name}`}
+  description="La page que vous cherchez n’existe pas ou a changé d’adresse."
+  noindex
+>
+  <section class="not-found" aria-labelledby="not-found-title">
+    <div class="container not-found__inner">
+      <p class="mono-label not-found__eyebrow">Erreur 404</p>
+      <div class="not-found__art">
+        <AsciiGhost />
+      </div>
+      <h1 class="not-found__title" id="not-found-title">Oups, cette page a pris la tangente.</h1>
+      <p class="not-found__body">
+        La page que vous cherchez n’existe pas ou a changé d’adresse. Le chemin du retour est juste
+        en dessous.
+      </p>
+      <a class="btn btn--primary" href="/">
+        Retour à l’accueil <span class="btn__arrow" aria-hidden="true">→</span>
+      </a>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .not-found {
+    display: flex;
+    align-items: center;
+    min-block-size: clamp(560px, 72vh, 760px);
+    padding-block: clamp(56px, 8vw, 96px);
+  }
+
+  .not-found__inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .not-found__eyebrow {
+    color: var(--ink-soft);
+  }
+
+  .not-found__art {
+    margin-top: 1.75rem;
+  }
+
+  .not-found__title {
+    max-width: 18ch;
+    margin-top: 1.75rem;
+    font-size: clamp(2.25rem, 4.8vw, 3.75rem);
+    font-weight: 500;
+    line-height: 1.06;
+    letter-spacing: -0.02em;
+  }
+
+  .not-found__body {
+    max-width: 46ch;
+    margin-top: 1.25rem;
+    color: var(--ink-soft);
+    font-size: 1.125rem;
+    line-height: 1.65;
+  }
+
+  .not-found :global(.btn) {
+    margin-top: 2rem;
+  }
+</style>

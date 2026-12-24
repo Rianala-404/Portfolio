@@ -1,0 +1,131 @@
+---
+import { processIntro, processPromise, processSteps } from '../data/site';
+import SectionHeader from './SectionHeader.astro';
+
+interface Props {
+  number: string;
+}
+
+const { number } = Astro.props;
+---
+
+<section id="deroule" class="section process" aria-labelledby="deroule-title">
+  <div class="container">
+    <SectionHeader
+      number={number}
+      label={processIntro.label}
+      title={processIntro.title}
+      lead={processIntro.lead}
+      titleId="deroule-title"
+      accent="lilac"
+    />
+
+    <p class="process__connector" aria-hidden="true">
+      <span class="process__connector-num">[01]</span> ---------&gt; <span
+        class="process__connector-num">[02]</span
+      > ---------&gt; <span class="process__connector-num">[03]</span> ---------&gt; <span
+        class="process__connector-num">[04]</span
+      >
+    </p>
+
+    <ol class="process__steps" role="list">
+      {
+        processSteps.map((step, index) => (
+          <li class="process__step">
+            <p class="process__num mono" aria-hidden="true">
+              {String(index + 1).padStart(2, '0')}
+            </p>
+            <h3 class="process__step-title">{step.title}</h3>
+            <p class="process__step-body">{step.body}</p>
+          </li>
+        ))
+      }
+    </ol>
+
+    <p class="process__promise">{processPromise}</p>
+  </div>
+</section>
+
+<style>
+  .process__connector {
+    margin-bottom: 2.5rem;
+    overflow: hidden;
+    color: var(--ink-soft);
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+    font-weight: 500;
+    line-height: 1.5;
+    letter-spacing: 0;
+    white-space: pre;
+    user-select: none;
+  }
+
+  .process__connector-num {
+    color: var(--mint-text);
+  }
+
+  .process__steps {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 32px 24px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .process__step {
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--line);
+  }
+
+  .process__num {
+    color: var(--mint-text);
+    font-size: 0.75rem;
+    font-weight: 500;
+    line-height: 1.5;
+    letter-spacing: 0.08em;
+  }
+
+  .process__step-title {
+    margin-top: 0.65rem;
+    font-size: 1.375rem;
+    font-weight: 500;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+  }
+
+  .process__step-body {
+    margin-top: 0.65rem;
+    color: var(--ink-soft);
+    font-size: 1.0625rem;
+    line-height: 1.65;
+  }
+
+  .process__promise {
+    max-width: 48ch;
+    margin-top: clamp(40px, 5vw, 64px);
+    padding-left: 20px;
+    border-left: 2px solid var(--mint);
+    font-size: var(--text-lg);
+    font-style: italic;
+    line-height: 1.5;
+    color: var(--ink);
+  }
+
+  @media (max-width: 1023px) {
+    .process__connector {
+      display: none;
+    }
+
+    .process__steps {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 639px) {
+    .process__steps {
+      grid-template-columns: 1fr;
+      gap: 28px;
+    }
+  }
+</style>

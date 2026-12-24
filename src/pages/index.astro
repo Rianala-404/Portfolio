@@ -1,0 +1,39 @@
+---
+import About from '../components/About.astro';
+import Contact from '../components/Contact.astro';
+import Faq from '../components/Faq.astro';
+import Hero from '../components/Hero.astro';
+import JournalNote from '../components/JournalNote.astro';
+import Process from '../components/Process.astro';
+import Services from '../components/Services.astro';
+import Timeline from '../components/Timeline.astro';
+import { meta } from '../data/site';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getLatestJournalNote, padSectionNumber } from '../lib/content';
+
+const journalNote = await getLatestJournalNote();
+
+let sectionCounter = 0;
+const nextSectionNumber = () => padSectionNumber(++sectionCounter);
+
+const numbers = {
+  services: nextSectionNumber(),
+  process: nextSectionNumber(),
+  journal: journalNote ? nextSectionNumber() : null,
+  about: nextSectionNumber(),
+  parcours: nextSectionNumber(),
+  faq: nextSectionNumber(),
+  contact: nextSectionNumber(),
+};
+---
+
+<BaseLayout title={meta.title} description={meta.description}>
+  <Hero />
+  <Services number={numbers.services} />
+  <Process number={numbers.process} />
+  {journalNote && numbers.journal && <JournalNote entry={journalNote} number={numbers.journal} />}
+  <About number={numbers.about} />
+  <Timeline number={numbers.parcours} />
+  <Faq number={numbers.faq} />
+  <Contact number={numbers.contact} />
+</BaseLayout>

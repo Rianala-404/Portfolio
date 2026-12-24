@@ -1,0 +1,144 @@
+---
+import { experience, formation, parcoursIntro } from '../data/site';
+import SectionHeader from './SectionHeader.astro';
+
+interface Props {
+  number: string;
+}
+
+const { number } = Astro.props;
+---
+
+<section id="parcours" class="section parcours" aria-labelledby="parcours-title">
+  <div class="container">
+    <SectionHeader
+      number={number}
+      label={parcoursIntro.label}
+      title={parcoursIntro.title}
+      titleId="parcours-title"
+      accent="mint"
+    />
+
+    <div class="timeline">
+      <div class="timeline__group">
+        <h3 class="timeline__heading mono-label">Formation</h3>
+        <ol class="timeline__list timeline__list--formation" role="list">
+          {
+            formation.map((entry) => (
+              <li class="timeline__item">
+                <p class="timeline__period mono">{entry.period}</p>
+                <h4 class="timeline__title">{entry.title}</h4>
+                <p class="timeline__org">{entry.org}</p>
+                {entry.note && <p class="timeline__note">{entry.note}</p>}
+              </li>
+            ))
+          }
+        </ol>
+      </div>
+
+      <div class="timeline__group">
+        <h3 class="timeline__heading mono-label">Expérience</h3>
+        <ol class="timeline__list timeline__list--experience" role="list">
+          {
+            experience.map((entry) => (
+              <li class="timeline__item">
+                <p class="timeline__period mono">{entry.period}</p>
+                <h4 class="timeline__title">{entry.title}</h4>
+                <p class="timeline__org">{entry.org}</p>
+                {entry.note && <p class="timeline__note">{entry.note}</p>}
+              </li>
+            ))
+          }
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .timeline {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 48px 64px;
+  }
+
+  .timeline__heading {
+    margin-bottom: 1.25rem;
+    color: var(--ink-soft);
+  }
+
+  .timeline__list {
+    display: grid;
+    gap: 32px;
+    margin: 0;
+    padding: 0 0 0 0;
+    border-left: 1px solid var(--line-strong);
+    list-style: none;
+  }
+
+  .timeline__item {
+    position: relative;
+    padding-left: 24px;
+  }
+
+  .timeline__item::before {
+    content: '+';
+    position: absolute;
+    top: 0.12em;
+    left: -0.62em;
+    padding-inline: 2px;
+    background-color: var(--bg);
+    font-family: var(--font-mono);
+    font-size: 0.875rem;
+    font-weight: 500;
+    line-height: 1.4;
+  }
+
+  .timeline__list--formation .timeline__item::before {
+    color: var(--mint-text);
+  }
+
+  .timeline__list--experience .timeline__item::before {
+    color: var(--peach-text);
+  }
+
+  .timeline__period {
+    color: var(--ink-soft);
+    font-size: 0.75rem;
+    font-weight: 500;
+    line-height: 1.5;
+    letter-spacing: 0.04em;
+  }
+
+  .timeline__title {
+    max-width: 30ch;
+    margin-top: 0.5rem;
+    font-size: 1.375rem;
+    font-weight: 500;
+    line-height: 1.25;
+    letter-spacing: -0.01em;
+  }
+
+  .timeline__org {
+    margin-top: 0.25rem;
+    color: var(--ink-soft);
+    font-size: 1.0625rem;
+    font-style: italic;
+    line-height: 1.5;
+  }
+
+  .timeline__note {
+    max-width: 58ch;
+    margin-top: 0.7rem;
+    color: var(--ink-soft);
+    font-size: 1rem;
+    line-height: 1.6;
+  }
+
+  @media (max-width: 899px) {
+    .timeline {
+      grid-template-columns: 1fr;
+      gap: 40px;
+    }
+  }
+</style>

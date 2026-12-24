@@ -1,0 +1,84 @@
+---
+import { meta, site } from '../data/site';
+
+interface Props {
+  title: string;
+  description: string;
+  canonical: string;
+  image?: string;
+  noindex?: boolean;
+}
+
+const { title, description, canonical, image = meta.ogImage, noindex = false } = Astro.props;
+const siteOrigin = (Astro.site ?? new URL(site.url)).origin;
+const imageUrl = new URL(image, `${siteOrigin}/`).href;
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Person',
+      '@id': `${site.url}/#person`,
+      name: site.name,
+      url: `${site.url}/`,
+      jobTitle: site.role,
+      email: `mailto:${site.email}`,
+      sameAs: [site.githubUrl],
+    },
+    {
+      '@type': 'ProfessionalService',
+      '@id': `${site.url}/#service`,
+      name: `${site.name} — ${site.role}`,
+      url: `${site.url}/`,
+      description: meta.description,
+      provider: { '@id': `${site.url}/#person` },
+      availableLanguage: 'fr',
+      serviceType: [
+        'Développement d’applications web sur mesure',
+        'Création de sites vitrines et landing pages',
+        'Refonte, évolutions et maintenance de sites web',
+      ],
+    },
+  ],
+};
+---
+
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>{title}</title>
+<meta name="description" content={description} />
+<link rel="canonical" href={canonical} />
+{noindex ? <meta name="robots" content="noindex, nofollow" /> : null}
+<meta name="theme-color" content="#F8F4EA" />
+<meta name="color-scheme" content="light dark" />
+<meta name="author" content={site.name} />
+<meta name="generator" content={Astro.generator} />
+
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+
+<link
+  rel="preload"
+  href="/fonts/newsreader-latin-wght-normal.woff2"
+  as="font"
+  type="font/woff2"
+  crossorigin="anonymous"
+/>
+
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content={site.name} />
+<meta property="og:locale" content="fr_FR" />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={canonical} />
+<meta property="og:image" content={imageUrl} />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content={`${site.name} — ${site.role}`} />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={title} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={imageUrl} />
+
+<script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd)}></script>

@@ -1,0 +1,170 @@
+---
+import { services, servicesIntro } from '../data/site';
+import AsciiIcon from './AsciiIcon.astro';
+import SectionHeader from './SectionHeader.astro';
+
+interface Props {
+  number: string;
+}
+
+const { number } = Astro.props;
+---
+
+<section id="prestations" class="section services" aria-labelledby="prestations-title">
+  <div class="container">
+    <SectionHeader
+      number={number}
+      label={servicesIntro.label}
+      title={servicesIntro.title}
+      lead={servicesIntro.lead}
+      titleId="prestations-title"
+      accent="mint"
+    />
+
+    <div class="services__grid">
+      {
+        services.map((service, index) => (
+          <article class="service-card">
+            <div class="service-card__top">
+              <AsciiIcon name={service.icon} />
+              <span class="service-card__index mono" aria-hidden="true">
+                {String(index + 1).padStart(2, '0')}
+              </span>
+            </div>
+            <h3 class="service-card__title">{service.title}</h3>
+            <p class="service-card__hook">{service.hook}</p>
+            <p class="service-card__body">{service.body}</p>
+            <ul class="service-card__list" role="list">
+              {service.bullets.map((bullet) => (
+                <li>{bullet}</li>
+              ))}
+            </ul>
+            <p class="service-card__footer">
+              <span class="tag">{service.tag}</span>
+            </p>
+          </article>
+        ))
+      }
+    </div>
+
+    <p class="services__note prose">
+      {servicesIntro.noteBefore} <a href="#contact">{servicesIntro.noteLink}</a>{servicesIntro.noteAfter}
+    </p>
+  </div>
+</section>
+
+<style>
+  .services__grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+  }
+
+  .service-card {
+    display: flex;
+    flex-direction: column;
+    padding: 28px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-card);
+    background-color: var(--surface);
+    transition: border-color var(--dur-base) var(--ease-out);
+  }
+
+  .service-card:hover {
+    border-color: var(--ui-border);
+  }
+
+  .service-card__top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    min-height: 78px;
+    margin-bottom: 1.25rem;
+  }
+
+  .service-card__index {
+    padding-top: 6px;
+    color: var(--ink-soft);
+    font-size: 0.75rem;
+    font-weight: 500;
+    line-height: 1.4;
+    letter-spacing: 0.08em;
+  }
+
+  .service-card__title {
+    max-width: 16ch;
+    font-size: 1.5rem;
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+  }
+
+  .service-card__hook {
+    margin-top: 0.75rem;
+    color: var(--ink-soft);
+    font-size: 1.0625rem;
+    font-style: italic;
+    line-height: 1.45;
+  }
+
+  .service-card__body {
+    margin-top: 1rem;
+    font-size: 1.0625rem;
+    line-height: 1.65;
+  }
+
+  .service-card__list {
+    display: grid;
+    gap: 6px;
+    margin-top: 1.25rem;
+    padding: 0;
+    color: var(--ink-soft);
+    font-size: 1rem;
+    line-height: 1.5;
+    list-style: none;
+  }
+
+  .service-card__list li {
+    position: relative;
+    padding-left: 1.1em;
+  }
+
+  .service-card__list li::before {
+    content: '·';
+    position: absolute;
+    top: -0.05em;
+    left: 0.1em;
+    color: var(--mint-text);
+    font-family: var(--font-mono);
+    font-weight: 500;
+  }
+
+  .service-card__footer {
+    margin-top: auto;
+    padding-top: 1.5rem;
+  }
+
+  .services__note {
+    margin-top: clamp(32px, 4vw, 48px);
+    color: var(--ink-soft);
+    font-size: 1.0625rem;
+    line-height: 1.6;
+  }
+
+  @media (max-width: 959px) {
+    .services__grid {
+      grid-template-columns: 1fr;
+    }
+
+    .service-card__top {
+      min-height: 0;
+    }
+  }
+
+  @media (max-width: 559px) {
+    .service-card {
+      padding: 24px;
+    }
+  }
+</style>

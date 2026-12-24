@@ -1,0 +1,57 @@
+---
+interface Props {
+  href?: string;
+  class?: string;
+}
+
+const { href = '/', class: className } = Astro.props;
+---
+
+<a class:list={['wordmark', className]} href={href} aria-label="Rianala — retour à l’accueil">
+  <span class="wordmark__name">Rianala</span><span
+    class="wordmark__cursor"
+    aria-hidden="true"
+    data-pausable>_</span
+  >
+</a>
+
+<style>
+  .wordmark {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.04em;
+    color: var(--ink);
+    font-family: var(--font-serif);
+    font-size: 1.5rem;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    line-height: 1;
+    text-decoration: none;
+  }
+
+  .wordmark__cursor {
+    color: var(--mint-text);
+    font-family: var(--font-mono);
+    font-size: 0.88em;
+    font-weight: 500;
+    line-height: 1;
+    animation: caret-blink 1.2s steps(1) infinite;
+    animation-play-state: paused;
+  }
+
+  .wordmark__cursor[data-active='true'] {
+    animation-play-state: running;
+  }
+
+  @keyframes caret-blink {
+    0%,
+    55% {
+      opacity: 1;
+    }
+
+    56%,
+    100% {
+      opacity: 0.15;
+    }
+  }
+</style>
