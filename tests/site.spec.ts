@@ -139,7 +139,7 @@ test.describe('Page d’accueil', () => {
     await expect(page.locator('.icon-frames')).toHaveCount(3);
     await expect(firstIcon.locator('pre')).toHaveCount(4);
     await expect(page.locator('.icon-frames').nth(1).locator('pre')).toHaveCount(4);
-    await expect(page.locator('.icon-frames').nth(2).locator('pre')).toHaveCount(5);
+    await expect(page.locator('.icon-frames').nth(2).locator('pre')).toHaveCount(4);
 
     await connector.scrollIntoViewIfNeeded();
     const connectorBefore = await connector.getAttribute('data-frame');
@@ -189,14 +189,47 @@ test.describe('Page d’accueil', () => {
     expect(after.height).toBeCloseTo(before.height, 0);
   });
 
-  test('cartes de prestation : rayon discret de 12 px', async ({ page }) => {
+  test('prestations : colonnes éditoriales et icônes ASCII de dimensions identiques', async ({
+    page,
+  }) => {
     await page.goto('/');
-    const radii = await page.evaluate(() =>
-      [...document.querySelectorAll('.service-card')].map(
-        (card) => getComputedStyle(card).borderRadius,
-      ),
+    await page.locator('#prestations').scrollIntoViewIfNeeded();
+    await expect(page.locator('.service')).toHaveCount(3);
+
+    const icons = page.locator('.icon-frames');
+    await expect(icons).toHaveCount(3);
+
+    const data = await icons.evaluateAll((elements) =>
+      elements.map((element) => {
+        const rect = element.getBoundingClientRect();
+        const frames = [...element.querySelectorAll('pre')].map((pre) =>
+          (pre.textContent ?? '').split('\n'),
+        );
+        return { width: rect.width, height: rect.height, frames };
+      }),
     );
-    expect(radii).toEqual(['12px', '12px', '12px']);
+
+    for (const icon of data) {
+      expect(icon.frames).toHaveLength(4);
+      for (const frame of icon.frames) {
+        expect(frame).toHaveLength(5);
+        for (const line of frame) {
+          expect(Array.from(line)).toHaveLength(17);
+        }
+      }
+    }
+
+    expect(data[1].width).toBeCloseTo(data[0].width, 0);
+    expect(data[2].width).toBeCloseTo(data[0].width, 0);
+    expect(data[1].height).toBeCloseTo(data[0].height, 0);
+    expect(data[2].height).toBeCloseTo(data[0].height, 0);
+
+    // Les colonnes n'ont plus de cadre de carte.
+    const radius = await page
+      .locator('.service')
+      .first()
+      .evaluate((element) => getComputedStyle(element).borderRadius);
+    expect(radius).toBe('0px');
   });
 
   test('FAQ : accordéon natif, une seule réponse ouverte', async ({ page }) => {

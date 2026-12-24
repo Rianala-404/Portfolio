@@ -24,22 +24,26 @@ const { number } = Astro.props;
     <div class="services__grid">
       {
         services.map((service, index) => (
-          <article class="service-card">
-            <div class="service-card__top">
+          <article class="service">
+            <div class="service__top">
               <AsciiIcon name={service.icon} />
-              <span class="service-card__index mono" aria-hidden="true">
+              <span class="service__index mono" aria-hidden="true">
                 {String(index + 1).padStart(2, '0')}
               </span>
             </div>
-            <h3 class="service-card__title">{service.title}</h3>
-            <p class="service-card__hook">{service.hook}</p>
-            <p class="service-card__body">{service.body}</p>
-            <ul class="service-card__list" role="list">
-              {service.bullets.map((bullet) => (
-                <li>{bullet}</li>
+
+            <h3 class="service__title">{service.title}</h3>
+            <p class="service__hook">{service.hook}</p>
+
+            <ul class="service__keywords" role="list">
+              {service.keywords.map((keyword) => (
+                <li>
+                  <span class="tag">{keyword}</span>
+                </li>
               ))}
             </ul>
-            <p class="service-card__footer">
+
+            <p class="service__footer">
               <span class="tag">{service.tag}</span>
             </p>
           </article>
@@ -57,34 +61,26 @@ const { number } = Astro.props;
   .services__grid {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 24px;
+    gap: 32px 48px;
   }
 
-  .service-card {
+  .service {
     display: flex;
     flex-direction: column;
-    padding: 28px;
-    border: 1px solid var(--line);
-    border-radius: var(--radius-card);
-    background-color: var(--surface);
-    transition: border-color var(--dur-base) var(--ease-out);
+    padding-top: 22px;
+    border-top: 1px solid var(--line-strong);
   }
 
-  .service-card:hover {
-    border-color: var(--ui-border);
-  }
-
-  .service-card__top {
+  .service__top {
     display: flex;
     align-items: flex-start;
     justify-content: space-between;
     gap: 16px;
-    min-height: 110px;
-    margin-bottom: 1.25rem;
+    margin-bottom: 1.5rem;
   }
 
-  .service-card__index {
-    padding-top: 6px;
+  .service__index {
+    padding-top: 4px;
     color: var(--ink-soft);
     font-size: 0.75rem;
     font-weight: 500;
@@ -92,7 +88,7 @@ const { number } = Astro.props;
     letter-spacing: 0.08em;
   }
 
-  .service-card__title {
+  .service__title {
     max-width: 16ch;
     min-height: 2.4em;
     font-size: 1.5rem;
@@ -101,47 +97,27 @@ const { number } = Astro.props;
     letter-spacing: -0.01em;
   }
 
-  .service-card__hook {
+  .service__hook {
+    max-width: 34ch;
+    min-height: 3em;
     margin-top: 0.75rem;
     color: var(--ink-soft);
     font-size: 1.0625rem;
     font-style: italic;
-    line-height: 1.45;
+    line-height: 1.5;
   }
 
-  .service-card__body {
-    margin-top: 1rem;
-    font-size: 1.0625rem;
-    line-height: 1.65;
-  }
-
-  .service-card__list {
-    display: grid;
-    gap: 6px;
-    margin-top: 1.25rem;
+  .service__keywords {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 12px;
+    margin: 1.25rem 0 0;
     padding: 0;
     color: var(--ink-soft);
-    font-size: 1rem;
-    line-height: 1.5;
     list-style: none;
   }
 
-  .service-card__list li {
-    position: relative;
-    padding-left: 1.1em;
-  }
-
-  .service-card__list li::before {
-    content: '·';
-    position: absolute;
-    top: -0.05em;
-    left: 0.1em;
-    color: var(--mint-text);
-    font-family: var(--font-mono);
-    font-weight: 500;
-  }
-
-  .service-card__footer {
+  .service__footer {
     margin-top: auto;
     padding-top: 1.5rem;
   }
@@ -156,13 +132,29 @@ const { number } = Astro.props;
   @media (max-width: 959px) {
     .services__grid {
       grid-template-columns: 1fr;
+      gap: 36px;
     }
 
-  }
+    .service {
+      padding-top: 20px;
+    }
 
-  @media (max-width: 559px) {
-    .service-card {
-      padding: 24px;
+    .service__top {
+      margin-bottom: 1.25rem;
+    }
+
+    .service__title,
+    .service__hook {
+      min-height: 0;
+    }
+
+    .service__keywords {
+      margin-top: 1rem;
+    }
+
+    .service__footer {
+      margin-top: 0;
+      padding-top: 1.25rem;
     }
   }
 </style>

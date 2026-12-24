@@ -33,8 +33,7 @@ export interface Service {
   icon: ServiceIcon;
   title: string;
   hook: string;
-  body: string;
-  bullets: string[];
+  keywords: string[];
   tag: string;
 }
 
@@ -51,37 +50,22 @@ export const services: Service[] = [
   {
     icon: 'terminal',
     title: 'Sites & applications web',
-    hook: 'Un site qui inspire confiance, un outil qui épouse votre façon de travailler.',
-    body: 'Vous avez besoin d’une vitrine claire, d’un espace client ou d’un outil métier qui remplace vos tableurs\u00a0? Je conçois l’ensemble, de la base de données à l’interface, avec le souci d’un outil simple à utiliser au quotidien.',
-    bullets: [
-      'Sites vitrines, landing pages et espaces clients',
-      'Applications web et outils métier sur mesure',
-      'Mise en ligne, bases du référencement et prise en main',
-    ],
+    hook: 'Un site qui inspire confiance, un outil qui vous ressemble.',
+    keywords: ['Sites vitrines', 'Outils métier', 'Espaces clients'],
     tag: 'Sur devis',
   },
   {
     icon: 'mobile',
     title: 'Applications mobiles',
-    hook: 'Votre service à portée de poche, pensé pour être utilisé partout.',
-    body: 'Une application pour vos clients ou pour vos équipes, sur Android et iOS\u00a0: un parcours clair, des écrans sobres et une expérience fluide, même sur le terrain.',
-    bullets: [
-      'Cadrage du parcours et des écrans',
-      'Android, iOS ou web app installable (PWA), selon le besoin',
-      'Publication sur les stores ou diffusion interne',
-    ],
+    hook: 'Votre service à portée de poche, simple à utiliser partout.',
+    keywords: ['Android', 'iOS', 'PWA'],
     tag: 'Sur devis',
   },
   {
     icon: 'spark',
     title: 'Refonte, maintenance & conseil',
     hook: 'Votre existant mérite mieux que de repartir de zéro.',
-    body: 'Un site lent, daté ou difficile à faire vivre\u00a0? Un outil qui ne répond plus vraiment à vos besoins\u00a0? J’améliore ce que vous avez déjà — performance, accessibilité, corrections, nouvelles fonctionnalités — et je vous aide à décider de la suite, sans jargon.',
-    bullets: [
-      'Audit, priorités et conseil',
-      'Corrections, performance, accessibilité',
-      'Évolutions et suivi dans la durée',
-    ],
+    keywords: ['Audit', 'Performance', 'Évolutions'],
     tag: 'Sur devis',
   },
 ];
