@@ -1,0 +1,206 @@
+---
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+import { projectsIntro } from '../data/site';
+import SectionHeader from './SectionHeader.astro';
+
+interface Props {
+  projects: CollectionEntry<'projets'>[];
+  number: string;
+}
+
+const { projects, number } = Astro.props;
+const isSingle = projects.length === 1;
+---
+
+<section id="projets" class="section projects" aria-labelledby="projets-title">
+  <div class="container">
+    <SectionHeader
+      number={number}
+      label={projectsIntro.label}
+      title={projectsIntro.title}
+      lead={projectsIntro.lead}
+      titleId="projets-title"
+      accent="peach"
+    />
+
+    <div class:list={['projects__grid', { 'projects__grid--single': isSingle }]}>
+      {
+        projects.map((project) => (
+          <article class="project-card">
+            <a class="project-card__link" href={`/projets/${project.id}/`}>
+              <div class="project-card__cover">
+                <Image
+                  src={project.data.couverture}
+                  alt={project.data.couvertureAlt}
+                  widths={isSingle ? [640, 960, 1280] : [480, 720, 960]}
+                  sizes={
+                    isSingle
+                      ? '(max-width: 860px) 100vw, 760px'
+                      : '(max-width: 859px) 100vw, (max-width: 1248px) 50vw, 600px'
+                  }
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+
+              <div class="project-card__body">
+                {project.data.stack.length > 0 && (
+                  <div class="project-card__tags">
+                    {project.data.stack.slice(0, 4).map((technology) => (
+                      <span class="tag">{technology}</span>
+                    ))}
+                  </div>
+                )}
+
+                <h3 class="project-card__title">{project.data.titre}</h3>
+                <p class="project-card__resume">{project.data.resume}</p>
+
+                <p class="project-card__footer">
+                  <span class="project-card__meta mono">
+                    {project.data.annee}
+                    {project.data.type ? ` · ${project.data.type}` : ''}
+                  </span>
+                  <span class="project-card__cta mono">
+                    {projectsIntro.cardCta}{' '}
+                    <span class="project-card__arrow" aria-hidden="true">
+                      →
+                    </span>
+                  </span>
+                </p>
+              </div>
+            </a>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .projects__grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+  }
+
+  .projects__grid--single {
+    grid-template-columns: minmax(0, 760px);
+  }
+
+  .project-card {
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-card);
+    background-color: var(--surface);
+    transition: border-color var(--dur-base) var(--ease-out);
+  }
+
+  .project-card:hover,
+  .project-card:focus-within {
+    border-color: var(--ui-border);
+  }
+
+  .project-card__link {
+    display: flex;
+    flex-direction: column;
+    block-size: 100%;
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .project-card__cover {
+    overflow: hidden;
+    border-bottom: 1px solid var(--line);
+    background-color: var(--surface-2);
+  }
+
+  .project-card__cover :global(img) {
+    inline-size: 100%;
+    block-size: auto;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    transition: transform var(--dur-slow) var(--ease-out);
+  }
+
+  .project-card:hover .project-card__cover :global(img) {
+    transform: scale(1.02);
+  }
+
+  .project-card__body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    padding: 24px 28px 26px;
+  }
+
+  .project-card__tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 10px;
+    margin-bottom: 0.75rem;
+  }
+
+  .project-card__title {
+    font-size: 1.5rem;
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+  }
+
+  .project-card__resume {
+    margin-top: 0.65rem;
+    color: var(--ink-soft);
+    font-size: 1.0625rem;
+    line-height: 1.6;
+  }
+
+  .project-card__footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 16px;
+    margin-top: auto;
+    padding-top: 1.4rem;
+  }
+
+  .project-card__meta {
+    color: var(--ink-soft);
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .project-card__cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5em;
+    color: var(--ink);
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .project-card__arrow {
+    display: inline-block;
+    color: var(--mint-text);
+    transition: transform var(--dur-fast) var(--ease-out);
+  }
+
+  .project-card:hover .project-card__arrow {
+    transform: translateX(4px);
+  }
+
+  @media (max-width: 859px) {
+    .projects__grid {
+      grid-template-columns: 1fr;
+    }
+
+    .project-card__body {
+      padding: 22px 22px 24px;
+    }
+  }
+</style>

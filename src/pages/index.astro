@@ -5,19 +5,29 @@ import Faq from '../components/Faq.astro';
 import Hero from '../components/Hero.astro';
 import JournalNote from '../components/JournalNote.astro';
 import Process from '../components/Process.astro';
+import Projects from '../components/Projects.astro';
 import Services from '../components/Services.astro';
 import Timeline from '../components/Timeline.astro';
 import { meta } from '../data/site';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { getLatestJournalNote, padSectionNumber } from '../lib/content';
+import {
+  getLatestJournalNote,
+  getPublishedProjects,
+  padSectionNumber,
+} from '../lib/content';
 
-const journalNote = await getLatestJournalNote();
+const [journalNote, projects] = await Promise.all([
+  getLatestJournalNote(),
+  getPublishedProjects(),
+]);
+const showProjects = projects.length > 0;
 
 let sectionCounter = 0;
 const nextSectionNumber = () => padSectionNumber(++sectionCounter);
 
 const numbers = {
   services: nextSectionNumber(),
+  projects: showProjects ? nextSectionNumber() : null,
   process: nextSectionNumber(),
   journal: journalNote ? nextSectionNumber() : null,
   about: nextSectionNumber(),
@@ -30,6 +40,11 @@ const numbers = {
 <BaseLayout title={meta.title} description={meta.description}>
   <Hero />
   <Services number={numbers.services} />
+  {
+    showProjects && numbers.projects && (
+      <Projects projects={projects} number={numbers.projects} />
+    )
+  }
   <Process number={numbers.process} />
   {journalNote && numbers.journal && <JournalNote entry={journalNote} number={numbers.journal} />}
   <About number={numbers.about} />

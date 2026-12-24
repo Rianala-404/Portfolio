@@ -2,7 +2,7 @@
 
 Site personnel de **Rianala**, développeur full-stack freelance. Une page éditoriale sur papier chaud, quelques motifs ASCII animés qui racontent chaque section — et beaucoup de blanc.
 
-> **État : v1.0 en développement.** La page d'accueil, les mentions légales et la 404 sont en place. La section Projets et les études de cas sont préparées (schéma + modèle) mais pas encore branchées.
+> **État : v1.1.** Le site complet est en place : accueil, section Projets et études de cas (activées dès qu'un projet est publié), mentions légales et 404. Il ne manque que le premier vrai projet pour ouvrir la section Projets.
 
 ## Stack
 
@@ -49,7 +49,7 @@ public/
 ├─ favicon.svg, favicon-32.png, apple-touch-icon.png, og-default.png
 └─ robots.txt
 src/
-├─ components/              # Sections (Hero, Services, Process…), StatusNote, motifs ASCII
+├─ components/              # Sections (Hero, Services, Projects, Process…), StatusNote, motifs ASCII
 ├─ content/
 │  ├─ journal/en-ce-moment.md
 │  └─ projets/_modele/      # Modèle de projet en brouillon (non publié)
@@ -58,11 +58,15 @@ src/
 ├─ lib/
 │  ├─ ascii.ts              # Rendu des trames ASCII balisées ({m}…{/}, etc.)
 │  └─ content.ts            # Requêtes de collections + helpers
-├─ pages/                   # index, mentions-legales, 404
+├─ pages/
+│  ├─ index.astro
+│  ├─ mentions-legales.astro
+│  ├─ 404.astro
+│  └─ projets/[id].astro    # Étude de cas générée pour chaque projet publié
 ├─ scripts/
 │  ├─ motion.ts             # Trames ASCII, pause hors écran / onglet caché, mouvement réduit
 │  └─ terminal.ts           # Frappe du terminal du hero
-└─ styles/                  # fonts.css, tokens.css, base.css
+└─ styles/                  # fonts.css, tokens.css, base.css, prose.css
 tests/                      # Playwright : site, mobile, accessibilité (axe-core)
 astro.config.mjs            # Site, sitemap, hash CSP du JSON-LD, scripts externalisés
 ```
@@ -91,13 +95,31 @@ Le texte de la note, en Markdown.
 
 La note publiée la plus récente s'affiche dans la carte « En ce moment ». Si toutes les notes sont en brouillon ou absentes, la section disparaît et la numérotation des sections se décale automatiquement.
 
-### Projets (préparé, à activer)
+### Projets et études de cas
 
-La collection `projets` est définie dans `src/content.config.ts` et un modèle non publié se trouve dans **`src/content/projets/_modele/`**. Champs du frontmatter :
+La collection `projets` est définie dans `src/content.config.ts` et un modèle non publié se trouve dans **`src/content/projets/_modele/`**.
 
-`titre`, `resume`, `role`, `stack[]`, `duree`, `annee`, `type`, `resultat`, `demoUrl`, `repoUrl`, `couverture` (image), `couvertureAlt`, `galerie[]`, `ordre`, `brouillon`.
+**Publier un projet :**
 
-**Reste à développer (Lot 6)** : la section Projets sur l'accueil et la page `/projets/[slug]/`. En attendant, `projectsSectionEnabled` vaut `false` dans `src/lib/content.ts` : même si un projet passe en `brouillon: false`, aucun lien cassé n'apparaît. Pour activer le tout : développer la section et la route, puis passer `projectsSectionEnabled` à `true`.
+1. Duplique le dossier `_modele/` sous `src/content/projets/<slug>/` — le nom du dossier devient l'URL `/projets/<slug>/`.
+2. Remplis le frontmatter et le corps Markdown, remplace `couverture.png` par une capture réelle (format 16/10 conseillé, 1200×750 minimum ; Astro génère les WebP responsives).
+3. Passe `brouillon` à `false` et pousse : la section Projets apparaît sur l'accueil, la page d'étude de cas est générée, les liens « Projets » s'ajoutent dans l'en-tête et le pied de page, la numérotation des sections et le sitemap se mettent à jour.
+
+| Champ | Type | Rôle |
+| --- | --- | --- |
+| `titre`, `resume` | texte | Titre de la carte et de la page ; le résumé sert aussi de meta description. |
+| `role` | texte | Ton rôle sur le projet (affiché dans la fiche). |
+| `stack` | liste | Technologies, affichées en tags `[ … ]`. |
+| `duree`, `type` | texte (optionnel) | Durée et nature du projet. |
+| `annee` | nombre | Année affichée sur la carte et dans la fiche. |
+| `resultat` | texte (optionnel) | Résultat marquant, mis en exergue dans la fiche. |
+| `demoUrl`, `repoUrl` | URL (optionnel) | Boutons « Voir la démo » et « Voir le code ». |
+| `couverture`, `couvertureAlt` | image + texte | Visuel de la carte, de l'en-tête d'étude de cas et image Open Graph. |
+| `galerie` | liste (optionnel) | `- src: './image.png'`, `alt: '…'`, `legende: '…'` (optionnel). |
+| `ordre` | nombre | Ordre d'affichage (croissant). |
+| `brouillon` | booléen | `true` = invisible partout. |
+
+Le corps Markdown suit le gabarit : `## Le contexte`, `## Le besoin`, `## Ce que j'ai construit`, `## Choix techniques`, `## Résultat`, `## Ce que j'ai appris`. Titres, listes, citations, blocs de code et tableaux sont stylés par `src/styles/prose.css`. La page gère aussi le lien vers le projet suivant quand plusieurs projets sont publiés.
 
 ### Ajouter une page
 
@@ -108,6 +130,7 @@ Créer un fichier dans `src/pages/` et l'envelopper avec `BaseLayout.astro` (tit
 - **Palette définitive** dans `src/styles/tokens.css` : papier chaud `#F8F4EA`, surfaces `#FFFCF5`, encre `#1C1A16`, encre douce `#5C574D`, filets `#E0D8C8`, pastels menthe `#6FD6B9`, lilas `#B49BF0`, pêche `#F6A47C`. Les pastels bruts sont réservés au décor et à la bande encre ; sur papier, les accents lisibles passent par `--mint-text`, `--lilac-text`, `--peach-text`.
 - **Bande de clôture** : le contact et le pied de page reposent sur un fond encre (`#1C1A16`) avec un filet dégradé menthe → lilas → pêche. Les tokens sont remappés dans `.band` pour que les composants partagés (titres de section, note de statut) s'adaptent seuls.
 - **Typographie** : Newsreader pour les titres et le texte, IBM Plex Mono pour les labels, boutons, tags et ASCII.
+- **Projets** : cartes en grille (une seule colonne centrée sur 760 px s'il n'y a qu'un projet, deux colonnes au-delà), couverture 16/10 optimisée, tags mono, titre serif. L'étude de cas reprend le langage éditorial : fil d'Ariane, grand titre, boutons démo/code, couverture pleine largeur, fiche projet à gauche (faits + résultat), prose Markdown à droite, bloc CTA contact et lien vers le projet suivant.
 - **En-tête** : fixée en haut de page, opaque (fond papier uni, filet bas), sans flou ni transparence.
 - **Note de disponibilité** : un astérisque menthe et une phrase en italique (`* Disponible à temps plein`), façon note de marge — pas de pastille à point clignotant.
 - **Lettrine** : le « J » d'À propos utilise `initial-letter: 3` (3 lignes, 2 sur mobile) avec un repli en `float` pour les navigateurs sans cette propriété.
@@ -136,7 +159,7 @@ Créer un fichier dans `src/pages/` et l'envelopper avec `BaseLayout.astro` (tit
 pnpm test
 ```
 
-- `tests/site.spec.ts` : structure et métadonnées, thème clair unique (même système en sombre) et en-tête fixe opaque, trames ASCII animées (prestations, déroulé, bulle de message), stabilité du terminal pendant la frappe, FAQ, liens et ancres, absence de débordement horizontal de 320 à 1440 px, pages secondaires, sans JavaScript, mouvement réduit, CSP et zéro requête tierce.
+- `tests/site.spec.ts` : structure et métadonnées, thème clair unique (même système en sombre) et en-tête fixe opaque, trames ASCII animées (prestations, déroulé, bulle de message), stabilité du terminal pendant la frappe, FAQ, liens et ancres, absence de débordement horizontal de 320 à 1440 px, pages secondaires, absence de section Projets tant qu'aucun projet n'est publié, sans JavaScript, mouvement réduit, CSP et zéro requête tierce. *(Les pages Projets et étude de cas ont été vérifiées avec un projet de démonstration temporaire, non conservé dans le dépôt.)*
 - `tests/mobile.spec.ts` : menu mobile (focus, Échap, navigation), CTA contact, terminal compact à 320 px.
 - `tests/a11y.spec.ts` : axe-core (WCAG 2.2 AA) sur l'accueil, les mentions légales, la 404 et le menu mobile ouvert.
 
@@ -155,9 +178,9 @@ Le serveur de test (`scripts/serve-dist.mjs`) sert `dist/` en appliquant `dist/_
 
 ### À compléter avant la mise en ligne
 
-- **Mentions légales** : renseigner le statut juridique et le pays de résidence dans `src/data/site.ts` (section `legal`).
-- Vérifier l'adresse de l'hébergeur et la date de mise à jour.
-- Réserver `rianala.dev` et configurer les comptes Cloudflare / GitHub.
+- **Mentions légales** : à jour (Madagascar, activité non encore immatriculée, aucune adresse postale publiée). À compléter dans `src/data/site.ts` → `legal` dès l'immatriculation (numéro d'identification, adresse si nécessaire).
+- Réserver `rianala.dev` et configurer Cloudflare Pages, Cloudflare Email Routing et Search Console.
+- Pousser les commits sur GitHub.
 
 ## Licence
 

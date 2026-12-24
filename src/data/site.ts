@@ -235,14 +235,14 @@ export const legal = {
     {
       title: 'Éditeur du site',
       paragraphs: [
-        'Rianala, développeur full-stack freelance.',
-        'Statut juridique et pays de résidence : à compléter avant la mise en ligne.',
-        'Contact : contact@rianala.dev',
+        'ANDRIAMANANTENA Mamitiana Rianala, développeur full-stack freelance.',
+        'Résidant à Madagascar. Activité professionnelle non encore immatriculée à ce jour : aucun numéro d’identification d’entreprise n’est disponible. Ces mentions seront complétées dès l’immatriculation.',
+        'Contact : contact@rianala.dev (aucune adresse postale n’est publiée).',
       ],
     },
     {
       title: 'Directeur de la publication',
-      paragraphs: ['Rianala.'],
+      paragraphs: ['ANDRIAMANANTENA Mamitiana Rianala (Rianala).'],
     },
     {
       title: 'Hébergement',
@@ -253,14 +253,42 @@ export const legal = {
     {
       title: 'Propriété intellectuelle',
       paragraphs: [
-        'L’ensemble des contenus (textes, visuels, code) est la propriété de Rianala, sauf mention contraire.',
+        'L’ensemble des contenus (textes, visuels, code) est la propriété d’ANDRIAMANANTENA Mamitiana Rianala, sauf mention contraire.',
       ],
     },
     {
       title: 'Données personnelles',
       paragraphs: [
-        'Ce site ne dépose aucun cookie et ne collecte aucune donnée de navigation. Les messages envoyés par email servent uniquement à répondre à la demande et ne sont jamais transmis à des tiers. Pour exercer vos droits d’accès, de rectification ou de suppression : contact@rianala.dev.',
+        'Ce site ne dépose aucun cookie et ne collecte aucune donnée de navigation. Les messages envoyés par email servent uniquement à répondre à la demande et ne sont jamais transmis à des tiers. Pour exercer vos droits d’accès, de rectification ou de suppression : contact@rianala.dev.',
       ],
     },
   ],
+} as const;
+
+export const projectsIntro = {
+  label: 'Projets',
+  title: 'Ce que j’ai construit',
+  lead: 'Des projets conçus de bout en bout et racontés en détail : le contexte, les choix techniques, ce que ça a changé et ce que j’en ai appris.',
+  cardCta: 'Lire l’étude de cas',
+} as const;
+
+export const projectPage = {
+  eyebrow: 'Étude de cas',
+  breadcrumbHome: 'Accueil',
+  breadcrumbProjects: 'Projets',
+  demoLabel: 'Voir la démo',
+  codeLabel: 'Voir le code',
+  resultLabel: 'Résultat',
+  facts: {
+    role: 'Rôle',
+    duration: 'Durée',
+    year: 'Année',
+    type: 'Type',
+    stack: 'Stack',
+  },
+  galleryLabel: 'Galerie du projet',
+  ctaTitle: 'Un projet similaire en tête ?',
+  ctaBody: 'Racontez-moi votre situation : on regardera ensemble ce qui serait le plus utile.',
+  ctaLabel: 'Parlons de votre projet',
+  nextLabel: 'Projet suivant',
 } as const;

@@ -6,12 +6,14 @@ import BaseHead from '../components/BaseHead.astro';
 import Footer from '../components/Footer.astro';
 import Header from '../components/Header.astro';
 import { meta, site } from '../data/site';
-import { getPublishedProjects, projectsSectionEnabled } from '../lib/content';
+import { getPublishedProjects } from '../lib/content';
 
 interface Props {
   title?: string;
   description?: string;
   image?: string;
+  imageWidth?: number;
+  imageHeight?: number;
   noindex?: boolean;
 }
 
@@ -19,6 +21,8 @@ const {
   title = meta.title,
   description = meta.description,
   image = meta.ogImage,
+  imageWidth,
+  imageHeight,
   noindex = false,
 } = Astro.props;
 
@@ -27,8 +31,8 @@ const normalizedPathname = rawPathname.endsWith('/') ? rawPathname : `${rawPathn
 const canonical = new URL(normalizedPathname, Astro.site ?? new URL(site.url)).href;
 
 const projects = await getPublishedProjects();
-// Les liens « Projets » n'apparaissent que lorsque la section existe et qu'un projet est publié.
-const showProjects = projectsSectionEnabled && projects.length > 0;
+// Les liens « Projets » n'apparaissent que lorsqu'au moins un projet est publié.
+const showProjects = projects.length > 0;
 ---
 
 <!doctype html>
@@ -39,6 +43,8 @@ const showProjects = projectsSectionEnabled && projects.length > 0;
       description={description}
       canonical={canonical}
       image={image}
+      imageWidth={imageWidth}
+      imageHeight={imageHeight}
       noindex={noindex}
     />
     <script is:inline src="/scripts/boot.js"></script>

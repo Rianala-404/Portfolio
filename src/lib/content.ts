@@ -1,12 +1,5 @@
 import { type CollectionEntry, getCollection } from 'astro:content';
 
-/**
- * Tant que la section Projets et les études de cas ne sont pas développées (Lot 6),
- * on n'affiche aucun lien vers des projets publiés. Passer à `true` en même temps
- * que l'ajout de la section d'accueil et de la route `/projets/[slug]/`.
- */
-export const projectsSectionEnabled = false;
-
 export async function getPublishedProjects(): Promise<CollectionEntry<'projets'>[]> {
   const projects = await getCollection('projets', ({ data }) => !data.brouillon);
 
