@@ -117,7 +117,8 @@ La collection `projets` est définie dans `src/content.config.ts` et un modèle 
 | `annee` | nombre | Année affichée sur la carte et dans la fiche. |
 | `resultat` | texte (optionnel) | Résultat marquant, mis en exergue dans la fiche. |
 | `demoUrl`, `repoUrl` | URL (optionnel) | Boutons « Voir la démo » et « Voir le code ». |
-| `couverture`, `couvertureAlt` | image + texte | Visuel de la carte, de l'en-tête d'étude de cas et image Open Graph. |
+| `couverture`, `couvertureAlt` | image + texte | Visuel de la carte et de l'en-tête d'étude de cas (format 16/10, 1200×750). |
+| `imageSociale` | image (optionnel) | Image Open Graph dédiée au format 1200×630 ; à défaut, la couverture est utilisée. |
 | `galerie` | liste (optionnel) | `- src: './image.png'`, `alt: '…'`, `legende: '…'` (optionnel). |
 | `ordre` | nombre | Ordre d'affichage (croissant). |
 | `brouillon` | booléen | `true` = invisible partout. |

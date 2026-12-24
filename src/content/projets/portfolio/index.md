@@ -1,6 +1,7 @@
 ---
 titre: 'Portfolio éditorial'
 resume: 'Mon site vitrine : une page éditoriale sur papier clair, des motifs ASCII animés, zéro framework client, une CSP stricte et des tests automatisés.'
+descriptionSociale: 'Mon site vitrine éditorial : Astro, CSS sur mesure, motifs ASCII animés, CSP stricte et tests automatisés.'
 role: 'Conception, design éditorial et développement'
 stack: ['Astro', 'TypeScript', 'CSS', 'Playwright', 'Cloudflare Pages']
 annee: 2026
@@ -10,6 +11,7 @@ demoUrl: 'https://rianala-portfolio.pages.dev'
 repoUrl: 'https://github.com/Rianala-404/Portfolio'
 couverture: './couverture.png'
 couvertureAlt: 'Couverture de l’étude de cas : le titre « Portfolio éditorial » à gauche et un aperçu de la page d’accueil dans une fenêtre de navigateur à droite.'
+imageSociale: './og.png'
 galerie:
   - src: './apercu-mobile.png'
     alt: 'Trois écrans mobiles du portfolio : accueil avec le terminal complet, prestations avec les icônes ASCII et journal avec la tasse animée.'

@@ -322,8 +322,19 @@ test.describe('Page d’accueil', () => {
     );
     await expect(page.locator('meta[property="og:image"]')).toHaveAttribute(
       'content',
-      /^https:\/\/rianala-portfolio\.pages\.dev\/_astro\/couverture\..+\.png$/,
+      /^https:\/\/rianala-portfolio\.pages\.dev\/_astro\/og\..+\.png$/,
     );
+    await expect(page.locator('meta[property="og:image:width"]')).toHaveAttribute(
+      'content',
+      '1200',
+    );
+    await expect(page.locator('meta[property="og:image:height"]')).toHaveAttribute(
+      'content',
+      '630',
+    );
+    expect(
+      (await page.locator('meta[property="og:description"]').getAttribute('content'))?.length ?? 0,
+    ).toBeLessThanOrEqual(125);
     await expect(page.locator('.project__gallery img')).toHaveCount(1);
     await expect(page.locator('.project__footer a[href="/#contact"]')).toBeVisible();
 

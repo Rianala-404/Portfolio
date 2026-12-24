@@ -17,6 +17,7 @@ const projets = defineCollection({
     z.object({
       titre: z.string(),
       resume: z.string(),
+      descriptionSociale: z.string().optional(),
       role: z.string(),
       stack: z.array(z.string()).default([]),
       duree: z.string().optional(),
@@ -27,6 +28,7 @@ const projets = defineCollection({
       repoUrl: z.url().optional(),
       couverture: image(),
       couvertureAlt: z.string(),
+      imageSociale: image().optional(),
       galerie: z
         .array(
           z.object({

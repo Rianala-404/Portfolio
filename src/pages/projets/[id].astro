@@ -36,9 +36,10 @@ const hasLinks = Boolean(project.data.demoUrl || project.data.repoUrl);
 <BaseLayout
   title={title}
   description={project.data.resume}
-  image={project.data.couverture.src}
-  imageWidth={project.data.couverture.width}
-  imageHeight={project.data.couverture.height}
+  image={project.data.imageSociale?.src ?? project.data.couverture.src}
+  imageWidth={project.data.imageSociale?.width ?? project.data.couverture.width}
+  imageHeight={project.data.imageSociale?.height ?? project.data.couverture.height}
+  socialDescription={project.data.descriptionSociale ?? project.data.resume}
 >
   <article class="project">
     <header class="project__header">
