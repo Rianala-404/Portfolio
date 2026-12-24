@@ -15,7 +15,6 @@ import StatusNote from './StatusNote.astro';
       <p class="hero__lead">{hero.lead}</p>
       <div class="hero__status">
         <StatusNote>{site.availability}</StatusNote>
-        <span class="hero__status-note mono">{site.pricing}</span>
       </div>
       <div class="hero__actions">
         <a class="btn btn--primary" href="#contact">
@@ -86,21 +85,6 @@ import StatusNote from './StatusNote.astro';
     align-items: center;
     gap: 0.75rem 1rem;
     margin-top: 1.75rem;
-  }
-
-  .hero__status-note {
-    color: var(--ink-soft);
-    font-size: 0.75rem;
-    font-weight: 500;
-    line-height: 1.5;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-  }
-
-  .hero__status-note::before {
-    content: '·';
-    margin-right: 0.55em;
-    color: var(--line-strong);
   }
 
   .hero__actions {

@@ -5,7 +5,6 @@ export const site = {
   email: 'mamitiana.rianalaa@gmail.com',
   mailtoSubject: 'Bonjour Rianala, parlons de mon projet',
   availability: 'Disponible à temps plein',
-  pricing: 'Missions sur devis',
   responseTime: 'Réponse sous 48 h ouvrées',
   firstExchange: 'Premier échange sans engagement',
   githubUrl: 'https://github.com/Rianala-404/Portfolio',
@@ -14,7 +13,7 @@ export const site = {
 export const meta = {
   title: 'Rianala — Développeur & consultant informatique freelance',
   description:
-    'Sites et applications web, applications mobiles, refonte et conseil informatique\u00a0: des outils numériques sur mesure. Disponible à temps plein, missions sur devis.',
+    'Sites et applications web, applications mobiles, refonte et conseil informatique\u00a0: des outils numériques sur mesure. Disponible à temps plein pour des missions freelance.',
   ogImage: '/og-default.png',
 } as const;
 
@@ -34,7 +33,6 @@ export interface Service {
   title: string;
   description: string;
   items: string[];
-  price: string;
 }
 
 export const servicesIntro = {
@@ -53,7 +51,6 @@ export const services: Service[] = [
     description:
       'Sites vitrines, espaces clients ou outils métier sur mesure\u00a0: je conçois votre projet de la base de données à l’interface, avec le souci d’un résultat simple à utiliser au quotidien.',
     items: ['Site vitrine', 'Landing page', 'Espace client', 'Outil métier'],
-    price: 'Sur devis',
   },
   {
     icon: 'mobile',
@@ -61,7 +58,6 @@ export const services: Service[] = [
     description:
       'Une application pour vos clients ou vos équipes, sur Android et iOS — ou une web app installable (PWA) — avec un parcours clair et des écrans pensés pour le terrain.',
     items: ['Android', 'iOS', 'PWA', 'Publication sur les stores'],
-    price: 'Sur devis',
   },
   {
     icon: 'spark',
@@ -69,7 +65,6 @@ export const services: Service[] = [
     description:
       'Un site lent, daté ou difficile à faire évoluer\u00a0? Je le remets à niveau, j’assure ses évolutions dans la durée et je vous aide à décider de la suite, sans jargon.',
     items: ['Audit', 'Performance', 'Accessibilité', 'Évolutions'],
-    price: 'Sur devis',
   },
 ];
 
@@ -184,7 +179,7 @@ export const faq: FaqItem[] = [
   {
     question: 'Combien coûte un projet\u00a0?',
     answer:
-      'Chaque projet est différent, donc je travaille sur devis. Après notre premier échange, vous recevez un montant clair et détaillé, sans surprise ni coût caché. Vous restez libre de l’accepter ou non.',
+      'Chaque projet est différent. Après notre premier échange, vous recevez un montant clair et détaillé, sans surprise ni coût caché. Vous restez libre de l’accepter ou non.',
   },
   {
     question: 'Êtes-vous disponible\u00a0?',

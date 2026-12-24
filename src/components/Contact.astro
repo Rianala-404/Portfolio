@@ -36,7 +36,6 @@ const mailtoHref = `mailto:${site.email}?subject=${encodeURIComponent(site.mailt
 
       <p class="contact__status">
         <StatusNote>{site.availability}</StatusNote>
-        <span class="contact__status-note mono">{site.pricing}</span>
       </p>
 
       <p class="contact__note">{contact.robotNote}</p>
@@ -160,21 +159,6 @@ const mailtoHref = `mailto:${site.email}?subject=${encodeURIComponent(site.mailt
     align-items: baseline;
     gap: 0.65rem 1rem;
     margin-top: 1.75rem;
-  }
-
-  .contact__status-note {
-    color: var(--ink-soft);
-    font-size: 0.75rem;
-    font-weight: 500;
-    line-height: 1.5;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-  }
-
-  .contact__status-note::before {
-    content: '·';
-    margin-right: 0.55em;
-    color: var(--line-strong);
   }
 
   .contact__note {

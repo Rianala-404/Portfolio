@@ -50,6 +50,9 @@ test.describe('Page d’accueil', () => {
       await expect(page.locator(`#${id}`)).toBeVisible();
     }
 
+    // Aucune mention « sur devis » sur la page.
+    expect(await page.locator('body').innerText()).not.toMatch(/sur devis/i);
+
     // La section Projets reste masquée tant qu’aucun projet n’est publié.
     await expect(page.locator('#projets')).toHaveCount(0);
     await expect(page.locator('a[href="/#projets"]')).toHaveCount(0);

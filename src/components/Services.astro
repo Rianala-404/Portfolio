@@ -41,7 +41,6 @@ const { number } = Astro.props;
 
             <div class="service__aside">
               <AsciiIcon name={service.icon} />
-              <span class="service__price mono">{service.price}</span>
             </div>
           </article>
         ))
@@ -127,19 +126,8 @@ const { number } = Astro.props;
   .service__aside {
     grid-area: aside;
     display: flex;
-    flex-direction: column;
-    align-items: flex-end;
-    gap: 10px;
+    justify-content: flex-end;
     padding-top: 2px;
-  }
-
-  .service__price {
-    color: var(--ink-soft);
-    font-size: 0.75rem;
-    font-weight: 500;
-    line-height: 1.5;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
   }
 
   .services__note {

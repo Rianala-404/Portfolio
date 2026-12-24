@@ -132,14 +132,14 @@ Créer un fichier dans `src/pages/` et l'envelopper avec `BaseLayout.astro` (tit
 - **Bande de clôture** : le contact et le pied de page reposent sur un fond encre adoucie (`#2E2A24`) avec un filet dégradé menthe → lilas → pêche. Les tokens sont remappés dans `.band` pour que les composants partagés (titres de section, note de statut) s'adaptent seuls.
 - **Typographie** : Newsreader pour les titres et le texte, IBM Plex Mono pour les labels, boutons, tags et ASCII.
 - **Rayons** : cartes, couvertures et images à 12 px ; boutons et pastilles en pilule.
-- **Prestations** : trois lignes éditoriales sans cadre (filet supérieur), avec numéro, titre, description en clair, livrables concrets séparés par des points, icône ASCII animée uniforme (17 × 7, 4 trames) et mention « Sur devis ».
+- **Prestations** : trois lignes éditoriales sans cadre (filet supérieur), avec numéro, titre, description en clair, livrables concrets séparés par des points, icône ASCII animée uniforme (17 × 7, 4 trames).
 - **Projets** : cartes en grille (une seule colonne centrée sur 760 px s'il n'y a qu'un projet, deux colonnes au-delà), couverture 16/10 optimisée, tags mono, titre serif. L'étude de cas reprend le langage éditorial : fil d'Ariane, grand titre, boutons démo/code, couverture pleine largeur, fiche projet à gauche (faits + résultat), prose Markdown à droite, bloc CTA contact et lien vers le projet suivant.
 - **En-tête** : fixée en haut de page, opaque (fond papier uni, filet bas), sans flou ni transparence.
 - **Note de disponibilité** : un astérisque menthe et une phrase en italique (`* Disponible à temps plein`), façon note de marge — pas de pastille à point clignotant.
 - **Lettrine** : le « J » d'À propos utilise `initial-letter: 3` (3 lignes, 2 sur mobile) avec un repli en `float` pour les navigateurs sans cette propriété.
 - **ASCII animés** : chaque motif est décoratif (`aria-hidden`), à largeur de caractères fixe.
   - **Terminal du hero** : frappe unique, puis curseur clignotant. Largeur et hauteur sont réservées (44 caractères, 5 lignes) : le rail pastel ne bouge jamais pendant la frappe.
-  - **Icônes des prestations** : trois scènes ASCII animées de dimensions identiques (17 colonnes × 7 lignes, 4 trames) — fenêtre de navigateur où s'écrit « web » (`Sites & applications web`), téléphone qui sonne avec ondes et badge `(1)` (`Applications mobiles`), refonte v1 → v2 dont la barre de progression se remplit (`Refonte, maintenance & conseil`).
+  - **Icônes des prestations** : trois scènes ASCII animées de dimensions identiques (17 colonnes × 7 lignes, 4 trames) — fenêtre de navigateur où s'écrit « web » (`Sites & applications web`), téléphone dont l'écran affiche « APP » avec curseur puis étincelle (`Applications mobiles`), refonte v1 → v2 dont la barre de progression se remplit (`Refonte, maintenance & conseil`).
   - **Déroulé** : le connecteur `[01] … [04]` fait circuler la flèche active.
   - **Journal** : la vapeur de la tasse alterne deux images.
   - **Contact** : une bulle de message s'écrit toute seule (« Bonjour, / j'ai un projet en tête / et si on en parlait ? ») avec un curseur, puis une étincelle s'allume.
