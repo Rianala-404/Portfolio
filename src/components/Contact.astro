@@ -2,6 +2,7 @@
 import { contact, site } from '../data/site';
 import AsciiEnvelope from './AsciiEnvelope.astro';
 import SectionHeader from './SectionHeader.astro';
+import StatusNote from './StatusNote.astro';
 
 interface Props {
   number: string;
@@ -25,6 +26,7 @@ const mailtoHref = `mailto:${site.email}?subject=${encodeURIComponent(site.mailt
 
       <p class="contact__body">{contact.body}</p>
 
+      <p class="contact__email-label mono-label">{contact.emailLabel}</p>
       <p class="contact__email-row">
         <a class="contact__email" href={mailtoHref}>
           <span class="contact__email-text">{site.email}</span>
@@ -33,9 +35,7 @@ const mailtoHref = `mailto:${site.email}?subject=${encodeURIComponent(site.mailt
       </p>
 
       <p class="contact__status">
-        <span class="status-pill">
-          <span class="status-pill__dot" data-pausable></span>{site.availability}
-        </span>
+        <StatusNote>{site.availability}</StatusNote>
         <span class="contact__status-note mono">{site.pricing}</span>
       </p>
 
@@ -87,8 +87,13 @@ const mailtoHref = `mailto:${site.email}?subject=${encodeURIComponent(site.mailt
     line-height: 1.65;
   }
 
-  .contact__email-row {
+  .contact__email-label {
     margin-top: 2rem;
+    color: var(--ink-soft);
+  }
+
+  .contact__email-row {
+    margin-top: 0.4rem;
   }
 
   .contact__email {
@@ -99,43 +104,60 @@ const mailtoHref = `mailto:${site.email}?subject=${encodeURIComponent(site.mailt
     color: var(--ink);
     font-family: var(--font-serif);
     font-size: var(--text-email);
-    font-style: italic;
     font-weight: 500;
     line-height: 1.15;
-    text-decoration: underline;
-    text-decoration-color: var(--mint-text);
-    text-decoration-thickness: 1.5px;
-    text-underline-offset: 0.16em;
-    overflow-wrap: anywhere;
-    transition:
-      text-decoration-color var(--dur-fast) var(--ease-out),
-      text-decoration-thickness var(--dur-fast) var(--ease-out);
+    letter-spacing: -0.01em;
+    text-decoration: none;
   }
 
-  .contact__email:hover {
-    text-decoration-color: var(--peach-text);
-    text-decoration-thickness: 2px;
+  .contact__email-text {
+    position: relative;
+    display: inline-block;
+    padding-bottom: 0.06em;
+    overflow-wrap: anywhere;
+  }
+
+  .contact__email-text::after {
+    content: '';
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    block-size: 1px;
+    background-color: currentColor;
+    opacity: 0.35;
+    transition:
+      opacity var(--dur-fast) var(--ease-out),
+      background-color var(--dur-fast) var(--ease-out);
   }
 
   .contact__email-arrow {
     display: inline-block;
-    color: var(--peach-text);
     font-family: var(--font-mono);
     font-size: 0.55em;
-    font-style: normal;
     font-weight: 500;
-    text-decoration: none;
-    transition: transform var(--dur-fast) var(--ease-out);
+    line-height: 1;
+    transition:
+      color var(--dur-fast) var(--ease-out),
+      transform var(--dur-fast) var(--ease-out);
   }
 
-  .contact__email:hover .contact__email-arrow {
+  .contact__email:hover .contact__email-text::after,
+  .contact__email:focus-visible .contact__email-text::after {
+    background-color: var(--mint-text);
+    opacity: 1;
+  }
+
+  .contact__email:hover .contact__email-arrow,
+  .contact__email:focus-visible .contact__email-arrow {
+    color: var(--mint-text);
     transform: translateX(4px);
   }
 
   .contact__status {
     display: flex;
     flex-wrap: wrap;
-    align-items: center;
+    align-items: baseline;
     gap: 0.65rem 1rem;
     margin-top: 1.75rem;
   }

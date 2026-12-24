@@ -4,14 +4,11 @@ import { expect, test } from '@playwright/test';
 const axeTags = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice'];
 
 test.describe('Accessibilité (axe-core, WCAG 2.2 AA)', () => {
-  for (const colorScheme of ['light', 'dark'] as const) {
-    test(`accueil — thème ${colorScheme}`, async ({ page }) => {
-      await page.emulateMedia({ colorScheme });
-      await page.goto('/');
-      const results = await new AxeBuilder({ page }).withTags(axeTags).analyze();
-      expect(results.violations).toEqual([]);
-    });
-  }
+  test('accueil', async ({ page }) => {
+    await page.goto('/');
+    const results = await new AxeBuilder({ page }).withTags(axeTags).analyze();
+    expect(results.violations).toEqual([]);
+  });
 
   test('mentions légales', async ({ page }) => {
     await page.goto('/mentions-legales/');
@@ -19,8 +16,7 @@ test.describe('Accessibilité (axe-core, WCAG 2.2 AA)', () => {
     expect(results.violations).toEqual([]);
   });
 
-  test('page 404 en thème sombre', async ({ page }) => {
-    await page.emulateMedia({ colorScheme: 'dark' });
+  test('page 404', async ({ page }) => {
     await page.goto('/404.html');
     const results = await new AxeBuilder({ page }).withTags(axeTags).analyze();
     expect(results.violations).toEqual([]);

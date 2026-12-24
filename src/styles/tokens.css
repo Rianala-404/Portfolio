@@ -1,42 +1,39 @@
 /* Design tokens — « Papier & caractères vivants »
-   Les couleurs basculent avec `color-scheme` (thème système par défaut, data-theme pour forcer). */
+   Thème clair unique : papier chaud, encre, accents pastel. */
 
 :root {
-  color-scheme: light dark;
+  color-scheme: light;
 
   /* Couleurs */
-  --bg: light-dark(#f8f4ea, #0e1420);
-  --surface: light-dark(#fffcf5, #151d2c);
-  --surface-2: light-dark(#f1ebdd, #1b2537);
-  --ink: light-dark(#1c1a16, #eee8dc);
-  --ink-soft: light-dark(#5c574d, #a8a69e);
-  --line: light-dark(#e0d8c8, #2a3446);
-  --line-strong: light-dark(#c8bca6, #3d4b63);
-  --ui-border: light-dark(#8a8375, #5e6d8a);
+  --bg: #f8f4ea;
+  --surface: #fffcf5;
+  --surface-2: #f1ebdd;
+  --ink: #1c1a16;
+  --ink-soft: #5c574d;
+  --line: #e0d8c8;
+  --line-strong: #c8bca6;
+  --ui-border: #8a8375;
 
   /* Pastels décoratifs */
-  --mint: light-dark(#6fd6b9, #78d2bb);
-  --lilac: light-dark(#b49bf0, #b3a0ec);
-  --peach: light-dark(#f6a47c, #f0a27d);
+  --mint: #6fd6b9;
+  --lilac: #b49bf0;
+  --peach: #f6a47c;
 
   /* Accents lisibles sur fond papier (AA) */
-  --mint-text: light-dark(#1a7a63, #78d2bb);
-  --lilac-text: light-dark(#5b44a8, #b3a0ec);
-  --peach-text: light-dark(#a4522b, #f0a27d);
+  --mint-text: #1a7a63;
+  --lilac-text: #5b44a8;
+  --peach-text: #a4522b;
 
-  --mint-wash: light-dark(#e6f4ee, rgba(120, 210, 187, 0.12));
-  --lilac-wash: light-dark(#eee9fb, rgba(179, 160, 236, 0.12));
-  --peach-wash: light-dark(#fbede4, rgba(240, 162, 125, 0.12));
+  --mint-wash: #e6f4ee;
+  --lilac-wash: #eee9fb;
+  --peach-wash: #fbede4;
 
-  --selection-bg: light-dark(#6fd6b9, #b3a0ec);
-  --selection-ink: light-dark(#1c1a16, #0e1420);
-  --focus: light-dark(#5b44a8, #b3a0ec);
+  --selection-bg: #6fd6b9;
+  --selection-ink: #1c1a16;
+  --focus: #5b44a8;
 
   /* Bande de clôture (contact + pied de page) */
-  --band-bg: light-dark(#1c1a16, #090e17);
-
-  /* En-tête */
-  --header-bg: light-dark(rgba(248, 244, 234, 0.96), rgba(14, 20, 32, 0.96));
+  --band-bg: #1c1a16;
 
   /* Typographie */
   --font-serif: "Newsreader", Georgia, "Times New Roman", serif;
@@ -49,7 +46,7 @@
   --text-2xl: clamp(2rem, 3.4vw, 3.25rem);
   --text-3xl: clamp(2.875rem, 6.2vw, 5.25rem);
   --text-contact: clamp(2.25rem, 4.6vw, 3.75rem);
-  --text-email: clamp(1.75rem, 4vw, 2.75rem);
+  --text-email: clamp(1.6rem, 3.6vw, 2.5rem);
 
   /* Espacements (échelle de 4 px) */
   --space-1: 0.25rem;
@@ -87,28 +84,20 @@
   }
 }
 
-:root[data-theme="light"] {
-  color-scheme: light;
-}
-
-:root[data-theme="dark"] {
-  color-scheme: dark;
-}
-
 /* La bande de clôture remappe les tokens : les composants partagés s'y adaptent seuls. */
 .band {
   --bg: var(--band-bg);
-  --surface: light-dark(rgba(248, 244, 234, 0.06), rgba(238, 232, 220, 0.05));
-  --surface-2: light-dark(rgba(248, 244, 234, 0.1), rgba(238, 232, 220, 0.09));
-  --ink: light-dark(#f8f4ea, #eee8dc);
-  --ink-soft: light-dark(#c9c2b4, #a8a69e);
-  --line: light-dark(rgba(248, 244, 234, 0.16), rgba(238, 232, 220, 0.14));
-  --line-strong: light-dark(rgba(248, 244, 234, 0.34), rgba(238, 232, 220, 0.3));
-  --ui-border: light-dark(rgba(248, 244, 234, 0.5), rgba(238, 232, 220, 0.45));
-  --mint-text: light-dark(#6fd6b9, #78d2bb);
-  --lilac-text: light-dark(#b49bf0, #b3a0ec);
-  --peach-text: light-dark(#f6a47c, #f0a27d);
-  --focus: light-dark(#b49bf0, #b3a0ec);
+  --surface: rgba(248, 244, 234, 0.06);
+  --surface-2: rgba(248, 244, 234, 0.1);
+  --ink: #f8f4ea;
+  --ink-soft: #c9c2b4;
+  --line: rgba(248, 244, 234, 0.16);
+  --line-strong: rgba(248, 244, 234, 0.34);
+  --ui-border: rgba(248, 244, 234, 0.5);
+  --mint-text: #6fd6b9;
+  --lilac-text: #b49bf0;
+  --peach-text: #f6a47c;
+  --focus: #b49bf0;
   --selection-bg: #6fd6b9;
   --selection-ink: #1c1a16;
 

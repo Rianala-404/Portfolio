@@ -1,90 +1,138 @@
 ---
+import { renderAscii } from '../lib/ascii';
+
 interface Props {
   name: 'terminal' | 'page' | 'spark';
 }
 
 const { name } = Astro.props;
+
+/**
+ * Petites scènes ASCII animées, une par prestation :
+ * - « terminal » : un tableau de bord dont les barres et les chiffres évoluent ;
+ * - « page » : une page vitrine qui s’écrit, puis un visiteur qui clique le bouton ;
+ * - « spark » : une page ancienne (~~~, v1) modernisée (===, v2) avec barre de progression.
+ * Les jetons `{f}…{/}` etc. deviennent des <span> colorés au rendu.
+ */
+const framesByIcon: Record<Props['name'], string[]> = {
+  terminal: [
+    `{f}+-------------------+{/}
+{f}|{/} {i}Tableau de bord{/}   {f}|{/}
+{f}|-------------------|{/}
+{f}|{/} {m}###{/}           {i}+08{/} {f}|{/}
+{f}|{/} {m}######{/}        {i}+16{/} {f}|{/}
+{f}|{/} {m}#########{/}     {i}+24{/} {f}|{/}
+{f}+-------------------+{/}`,
+    `{f}+-------------------+{/}
+{f}|{/} {i}Tableau de bord{/}   {f}|{/}
+{f}|-------------------|{/}
+{f}|{/} {m}####{/}          {i}+12{/} {f}|{/}
+{f}|{/} {m}#######{/}       {i}+20{/} {f}|{/}
+{f}|{/} {m}##########{/}    {i}+28{/} {f}|{/}
+{f}+-------------------+{/}`,
+    `{f}+-------------------+{/}
+{f}|{/} {i}Tableau de bord{/}   {f}|{/}
+{f}|-------------------|{/}
+{f}|{/} {m}#####{/}         {i}+16{/} {f}|{/}
+{f}|{/} {m}########{/}      {i}+24{/} {f}|{/}
+{f}|{/} {m}###########{/}   {i}+32{/} {f}|{/}
+{f}+-------------------+{/}`,
+    `{f}+-------------------+{/}
+{f}|{/} {i}Tableau de bord{/}   {f}|{/}
+{f}|-------------------|{/}
+{f}|{/} {m}######{/}        {i}+20{/} {f}|{/}
+{f}|{/} {m}#########{/}     {i}+28{/} {f}|{/}
+{f}|{/} {m}############{/}  {i}+36{/} {f}|{/}
+{f}+-------------------+{/}`,
+  ],
+  page: [
+    `{f}+-------------------+{/}
+{f}|{/} {l}o o o{/}  {f}monsite.fr |{/}
+{f}|-------------------|{/}
+{f}|{/} {i}Votre site{/}{m}_{/}       {f}|{/}
+{f}|                   |{/}
+{f}|                   |{/}
+{f}+-------------------+{/}`,
+    `{f}+-------------------+{/}
+{f}|{/} {l}o o o{/}  {f}monsite.fr |{/}
+{f}|-------------------|{/}
+{f}|{/} {i}Votre site{/}        {f}|{/}
+{f}|{/} {f}[{/} {i}Decouvrir{/} {f}]{/}     {f}|{/}
+{f}|{/}               {m}_{/}   {f}|{/}
+{f}+-------------------+{/}`,
+    `{f}+-------------------+{/}
+{f}|{/} {l}o o o{/}  {f}monsite.fr |{/}
+{f}|-------------------|{/}
+{f}|{/} {i}Votre site{/}        {f}|{/}
+{f}|{/} {f}[{/} {i}Decouvrir{/} {f}]{/}     {f}|{/}
+{f}|{/}           {m}_{/}       {f}|{/}
+{f}+-------------------+{/}`,
+    `{f}+-------------------+{/}
+{f}|{/} {l}o o o{/}  {f}monsite.fr |{/}
+{f}|-------------------|{/}
+{f}|{/} {i}Votre site{/}        {f}|{/}
+{f}|{/} {l}[ Decouvrir ]{/}     {f}|{/}
+{f}|{/}        {m}_{/}      {p}+1{/}  {f}|{/}
+{f}+-------------------+{/}`,
+  ],
+  spark: [
+    `{f}+-------------------+{/}
+{f}|{/} {i}Refonte{/}       {f}v1{/}  {f}|{/}
+{f}|-------------------|{/}
+{f}|{/} {p}~~~{/}  {p}~~~~{/}  {p}~~~{/}    {f}|{/}
+{f}|{/} {f}[{/}{l}##{/}{f}........]{/}      {f}|{/}
+{f}+-------------------+{/}`,
+    `{f}+-------------------+{/}
+{f}|{/} {i}Refonte{/}       {f}v1{/}  {f}|{/}
+{f}|-------------------|{/}
+{f}|{/} {m}==={/}  {p}~~~~{/}  {p}~~~{/}    {f}|{/}
+{f}|{/} {f}[{/}{l}#####{/}{f}.....]{/}      {f}|{/}
+{f}+-------------------+{/}`,
+    `{f}+-------------------+{/}
+{f}|{/} {i}Refonte{/}       {f}v2{/}  {f}|{/}
+{f}|-------------------|{/}
+{f}|{/} {m}==={/}  {m}===={/}  {p}~~~{/}    {f}|{/}
+{f}|{/} {f}[{/}{l}########{/}{f}..]{/}      {f}|{/}
+{f}+-------------------+{/}`,
+    `{f}+-------------------+{/}
+{f}|{/} {i}Refonte{/}       {f}v2{/}{p}*{/} {f}|{/}
+{f}|-------------------|{/}
+{f}|{/} {m}==={/}  {m}===={/}  {m}==={/}    {f}|{/}
+{f}|{/} {f}[{/}{l}##########{/}{f}]{/}  {m}ok{/}  {f}|{/}
+{f}+-------------------+{/}`,
+    `{f}+-------------------+{/}
+{f}|{/} {i}Refonte{/}       {f}v2{/}{p}+{/} {f}|{/}
+{f}|-------------------|{/}
+{f}|{/} {m}==={/}  {m}===={/}  {m}==={/}    {f}|{/}
+{f}|{/} {f}[{/}{l}##########{/}{f}]{/}  {m}ok{/}  {f}|{/}
+{f}+-------------------+{/}`,
+  ],
+};
+
+const frameDelays: Record<Props['name'], number> = {
+  terminal: 1300,
+  page: 1150,
+  spark: 1250,
+};
+
 ---
 
-{
-  name === 'terminal' && (
-    <pre class="ascii ascii--icon" aria-hidden="true"><span class="ic-frame">+-----------+</span>{'\n'}<span class="ic-frame">|</span>  <span class="ic-mint">$</span> whoami <span class="ic-frame">|</span>{'\n'}<span class="ic-frame">|</span>  &gt;<span class="ic-caret ic-mint">_</span>       <span class="ic-frame">|</span>{'\n'}<span class="ic-frame">+-----------+</span></pre>
-  )
-}
-
-{
-  name === 'page' && (
-    <pre class="ascii ascii--icon" aria-hidden="true"><span class="ic-frame">+-----------+</span>{'\n'}<span class="ic-frame">|</span> <span class="ic-lilac">###</span>  <span class="ic-mint">[->]</span> <span class="ic-frame">|</span>{'\n'}<span class="ic-frame">|</span> ---  <span class="ic-swap ic-peach"><span class="ic-a">~~~</span><span class="ic-b">~ ~</span></span>  <span class="ic-frame">|</span>{'\n'}<span class="ic-frame">+-----------+</span></pre>
-  )
-}
-
-{
-  name === 'spark' && (
-    <pre class="ascii ascii--icon" aria-hidden="true"><span class="ic-frame">      .</span>{'\n'}<span class="ic-frame">    \ | /</span>{'\n'}<span class="ic-frame">.---- </span><span class="ic-swap"><span class="ic-a ic-mint">*</span><span class="ic-b ic-peach">+</span></span><span class="ic-frame"> ----.</span>{'\n'}<span class="ic-frame">    / | \</span>{'\n'}<span class="ic-frame">      '</span></pre>
-  )
-}
+<div
+  class="ascii-frames icon-frames"
+  data-frames
+  data-frame-ms={frameDelays[name]}
+  aria-hidden="true"
+>
+  {
+    framesByIcon[name].map((frame) => (
+      <pre set:html={renderAscii(frame)} />
+    ))
+  }
+</div>
 
 <style>
-  .ascii--icon {
+  .icon-frames {
     flex: none;
-    color: var(--ink-soft);
-    font-family: var(--font-mono);
     font-size: 0.875rem;
-    font-weight: 500;
-    line-height: 1.12;
-    letter-spacing: 0;
-    white-space: pre;
-  }
-
-  .ic-frame {
-    color: var(--ink-soft);
-  }
-
-  .ic-mint {
-    color: var(--mint-text);
-  }
-
-  .ic-lilac {
-    color: var(--lilac-text);
-  }
-
-  .ic-peach {
-    color: var(--peach-text);
-  }
-
-  .ic-swap {
-    display: inline-grid;
-  }
-
-  .ic-swap > span {
-    grid-area: 1 / 1;
-  }
-
-  .ic-b {
-    opacity: 0;
-  }
-
-  :global(.service-card:hover) .ic-a {
-    opacity: 0;
-  }
-
-  :global(.service-card:hover) .ic-b {
-    opacity: 1;
-  }
-
-  :global(.service-card:hover) .ic-caret {
-    animation: caret-once 0.7s steps(1) 1;
-  }
-
-  @keyframes caret-once {
-    0%,
-    45% {
-      opacity: 0;
-    }
-
-    46%,
-    100% {
-      opacity: 1;
-    }
   }
 </style>

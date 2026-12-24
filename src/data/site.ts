@@ -9,7 +9,6 @@ export const site = {
   responseTime: 'Réponse sous 48 h ouvrées',
   firstExchange: 'Premier échange sans engagement',
   githubUrl: 'https://github.com/Rianala-404/Portfolio',
-  themeStorageKey: 'rianala-theme',
 } as const;
 
 export const meta = {
@@ -217,6 +216,7 @@ export const faq: FaqItem[] = [
 
 export const contact = {
   label: 'Contact',
+  emailLabel: 'Écrivez-moi',
   title: 'Un projet en tête ? Parlons‑en.',
   body: 'Racontez-moi votre situation en quelques lignes : ce que vous faites, ce qui vous bloque, ce que vous aimeriez obtenir. Je vous réponds sous 48 h ouvrées pour convenir d’un premier échange, sans engagement.',
   robotNote: 'Pas de formulaire ni de robot : vous m’écrivez, je vous réponds.',

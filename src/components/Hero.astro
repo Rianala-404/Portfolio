@@ -1,23 +1,20 @@
 ---
 import { hero, site } from '../data/site';
 import AsciiTerminal from './AsciiTerminal.astro';
+import StatusNote from './StatusNote.astro';
 ---
 
 <section class="hero" aria-labelledby="hero-title">
   <div class="container hero__grid">
     <div class="hero__content">
-      <p class="hero__eyebrow mono-label">
-        <span class="hero__eyebrow-rule" aria-hidden="true"></span>{hero.eyebrow}
-      </p>
+      <p class="hero__eyebrow mono-label">{hero.eyebrow}</p>
       <h1 class="hero__title" id="hero-title">
         <span class="hero__title-lead">{hero.titleLead}</span>
         <em class="hero__name">{hero.titleName}</em>
       </h1>
       <p class="hero__lead">{hero.lead}</p>
       <div class="hero__status">
-        <span class="status-pill">
-          <span class="status-pill__dot" data-pausable></span>{site.availability}
-        </span>
+        <StatusNote>{site.availability}</StatusNote>
         <span class="hero__status-note mono">{site.pricing}</span>
       </div>
       <div class="hero__actions">
@@ -54,18 +51,7 @@ import AsciiTerminal from './AsciiTerminal.astro';
   }
 
   .hero__eyebrow {
-    display: flex;
-    align-items: center;
-    gap: 0.75rem;
     color: var(--ink-soft);
-  }
-
-  .hero__eyebrow-rule {
-    flex: none;
-    inline-size: 28px;
-    block-size: 2px;
-    border-radius: 2px;
-    background-color: var(--mint);
   }
 
   .hero__title {

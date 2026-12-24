@@ -1,25 +1,22 @@
 ---
+import { renderAscii } from '../lib/ascii';
+
+const frames = [
+  `{f}.-----.{/}
+{f}|{/} {m}EOF{/} {f}|{/}
+{f}'-----'{/}`,
+  `{f}.-----.{/}
+{f}|{/} {m}EOF_{/}{f}|{/}
+{f}'-----'{/}`,
+];
 ---
 
-<pre class="eof ascii" aria-hidden="true"><span class="eof__frame">.-----.</span>{"\n"}<span class="eof__frame">|</span> <span class="eof__text">EOF</span> <span class="eof__frame">|</span>{"\n"}<span class="eof__frame">'-----'</span></pre>
+<div class="ascii-frames eof" data-frames data-frame-ms="1000" aria-hidden="true">
+  {frames.map((frame) => <pre set:html={renderAscii(frame)} />)}
+</div>
 
 <style>
   .eof {
-    display: inline-block;
-    font-family: var(--font-mono);
     font-size: 0.8125rem;
-    font-weight: 500;
-    line-height: 1.15;
-    letter-spacing: 0;
-    white-space: pre;
-    user-select: none;
-  }
-
-  .eof__frame {
-    color: var(--lilac-text);
-  }
-
-  .eof__text {
-    color: var(--mint-text);
   }
 </style>

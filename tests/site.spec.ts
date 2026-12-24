@@ -72,37 +72,91 @@ test.describe('Page d’accueil', () => {
     expect(errors).toEqual([]);
   });
 
-  test('thème : bascule, persistance et meta theme-color', async ({ page }) => {
+  test('thème clair unique, en-tête fixée et opaque', async ({ page }) => {
     const errors = collectErrors(page);
+    // Même si le système est en sombre, le site reste en clair.
+    await page.emulateMedia({ colorScheme: 'dark' });
     await page.goto('/');
 
     const html = page.locator('html');
-    const toggle = page.locator('[data-theme-toggle]');
-    const themeMeta = page.locator('meta[name="theme-color"]');
+    const header = page.locator('.site-header');
 
-    await expect(html).toHaveAttribute('data-theme', 'light');
-    await expect(toggle).toHaveAttribute('aria-pressed', 'false');
-    await expect(themeMeta).toHaveAttribute('content', '#F8F4EA');
+    await expect(html).not.toHaveAttribute('data-theme', /.*/);
+    await expect(page.locator('[data-theme-toggle]')).toHaveCount(0);
+    await expect(page.locator('meta[name="theme-color"]')).toHaveAttribute('content', '#F8F4EA');
 
-    await toggle.click();
-    await expect(html).toHaveAttribute('data-theme', 'dark');
-    await expect(toggle).toHaveAttribute('aria-pressed', 'true');
-    await expect(themeMeta).toHaveAttribute('content', '#0E1420');
-    expect(await page.evaluate(() => localStorage.getItem('rianala-theme'))).toBe('dark');
+    const themeState = await page.evaluate(() => ({
+      colorScheme: getComputedStyle(document.documentElement).colorScheme,
+      bodyBackground: getComputedStyle(document.body).backgroundColor,
+      bodyColor: getComputedStyle(document.body).color,
+    }));
+    expect(themeState).toEqual({
+      colorScheme: 'light',
+      bodyBackground: 'rgb(248, 244, 234)',
+      bodyColor: 'rgb(28, 26, 22)',
+    });
 
-    await page.reload();
-    await expect(html).toHaveAttribute('data-theme', 'dark');
-    await expect(toggle).toHaveAttribute('aria-pressed', 'true');
-    expect(await page.evaluate(() => getComputedStyle(document.body).backgroundColor)).toBe(
-      'rgb(14, 20, 32)',
-    );
+    const headerStyle = await header.evaluate((element) => {
+      const style = getComputedStyle(element);
+      return {
+        position: style.position,
+        background: style.backgroundColor,
+        backdrop: style.backdropFilter,
+      };
+    });
+    expect(headerStyle.position).toBe('sticky');
+    expect(headerStyle.background).toBe('rgb(248, 244, 234)');
+    expect(headerStyle.backdrop === 'none' || headerStyle.backdrop === '').toBe(true);
 
-    await toggle.click();
-    await expect(html).toHaveAttribute('data-theme', 'light');
-    await expect(toggle).toHaveAttribute('aria-pressed', 'false');
-    expect(await page.evaluate(() => localStorage.getItem('rianala-theme'))).toBe('light');
+    await page.evaluate(() => window.scrollTo(0, 1400));
+    expect(
+      await header.evaluate((element) => Math.round(element.getBoundingClientRect().top)),
+    ).toBe(0);
+
+    // Le badge à point clignotant a disparu.
+    await expect(page.locator('.status-pill')).toHaveCount(0);
 
     expect(errors).toEqual([]);
+  });
+
+  test('ASCII animés : les trames des prestations, du déroulé et de l’enveloppe défilent', async ({
+    page,
+  }) => {
+    await page.goto('/');
+
+    const firstIcon = page.locator('.icon-frames').first();
+    const connector = page.locator('.process__connector');
+    const envelope = page.locator('.envelope');
+
+    await firstIcon.scrollIntoViewIfNeeded();
+    const iconBefore = await firstIcon.getAttribute('data-frame');
+    await page.waitForFunction(
+      (previous) => document.querySelector('.icon-frames')?.getAttribute('data-frame') !== previous,
+      iconBefore,
+      { timeout: 4_000 },
+    );
+
+    await expect(page.locator('.icon-frames')).toHaveCount(3);
+    await expect(firstIcon.locator('pre')).toHaveCount(4);
+    await expect(page.locator('.icon-frames').nth(2).locator('pre')).toHaveCount(5);
+
+    await connector.scrollIntoViewIfNeeded();
+    const connectorBefore = await connector.getAttribute('data-frame');
+    await page.waitForFunction(
+      (previous) =>
+        document.querySelector('.process__connector')?.getAttribute('data-frame') !== previous,
+      connectorBefore,
+      { timeout: 4_000 },
+    );
+
+    await envelope.scrollIntoViewIfNeeded();
+    const envelopeBefore = await envelope.getAttribute('data-frame');
+    await page.waitForFunction(
+      (previous) => document.querySelector('.envelope')?.getAttribute('data-frame') !== previous,
+      envelopeBefore,
+      { timeout: 4_000 },
+    );
+    await expect(envelope.locator('pre')).toHaveCount(4);
   });
 
   test('FAQ : accordéon natif, une seule réponse ouverte', async ({ page }) => {
@@ -188,24 +242,30 @@ test.describe('Page d’accueil', () => {
 test.describe('Sans JavaScript', () => {
   test.use({ javaScriptEnabled: false });
 
-  test('le contenu reste lisible, le terminal est statique, le thème suit le système', async ({
-    page,
-  }) => {
+  test('le contenu reste lisible, le terminal et les ASCII sont statiques', async ({ page }) => {
     await page.emulateMedia({ colorScheme: 'dark' });
     await page.goto('/');
 
     await expect(page.locator('h1')).toBeVisible();
     await expect(page.locator('html')).not.toHaveClass(/\bjs\b/);
     expect(await page.evaluate(() => getComputedStyle(document.body).backgroundColor)).toBe(
-      'rgb(14, 20, 32)',
+      'rgb(248, 244, 234)',
     );
 
     const terminal = page.locator('[data-terminal-full]');
     await expect(terminal).toBeVisible();
     await expect(terminal).toContainText('des outils web fiables, clairs et bien faits');
 
+    // Les trames ASCII n’ont pas d’attribut data-frame : la première est visible, sans animation.
+    await expect(page.locator('.icon-frames').first()).not.toHaveAttribute('data-frame', /.*/);
+    expect(
+      await page.evaluate(() => {
+        const frame = document.querySelector('.icon-frames pre');
+        return frame ? getComputedStyle(frame).opacity : 'missing';
+      }),
+    ).toBe('1');
+
     // Les contrôles qui dépendent de JS ne sont pas affichés ; les liens du pied de page prennent le relais.
-    await expect(page.locator('.theme-toggle')).toBeHidden();
     await expect(page.locator('.menu-toggle')).toBeHidden();
     await expect(page.locator('.site-footer__nav a')).toHaveCount(4);
   });
@@ -222,17 +282,21 @@ test.describe('Mouvement réduit', () => {
     await expect(terminal).toContainText('des outils web fiables, clairs et bien faits');
 
     const animationNames = await page.evaluate(() => {
-      const names = ['.t-cursor', '.status-pill__dot', '.coffee__layer', '.wordmark__cursor'].map(
-        (selector) => {
-          const element = document.querySelector(selector);
-          return element ? getComputedStyle(element).animationName : 'missing';
-        },
-      );
-      return names;
+      const selectors = ['.t-cursor', '.coffee__layer', '.wordmark__cursor'];
+      return selectors.map((selector) => {
+        const element = document.querySelector(selector);
+        return element ? getComputedStyle(element).animationName : 'missing';
+      });
     });
     for (const name of animationNames) {
       expect(name).toBe('none');
     }
+
+    // Les trames ASCII restent sur la première image.
+    await page.locator('.icon-frames').first().scrollIntoViewIfNeeded();
+    await expect(page.locator('.icon-frames').first()).toHaveAttribute('data-frame', '0');
+    await page.waitForTimeout(1600);
+    await expect(page.locator('.icon-frames').first()).toHaveAttribute('data-frame', '0');
   });
 });
 

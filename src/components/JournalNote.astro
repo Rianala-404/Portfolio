@@ -4,6 +4,7 @@ import { journalIntro } from '../data/site';
 import { formatMonthYear } from '../lib/content';
 import AsciiCoffee from './AsciiCoffee.astro';
 import SectionHeader from './SectionHeader.astro';
+import StatusNote from './StatusNote.astro';
 
 interface Props {
   entry: CollectionEntry<'journal'>;
@@ -35,9 +36,7 @@ const updatedLabel = formatMonthYear(entry.data.date);
       </div>
 
       <div class="journal-card__meta">
-        <span class="status-pill">
-          <span class="status-pill__dot" data-pausable></span>{entry.data.statut}
-        </span>
+        <StatusNote>{entry.data.statut}</StatusNote>
         <p class="journal-card__updated mono">Dernière mise à jour : {updatedLabel}</p>
       </div>
     </div>

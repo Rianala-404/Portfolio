@@ -1,0 +1,12 @@
+---
+interface Props {
+  class?: string;
+}
+
+const { class: className } = Astro.props;
+---
+
+<span class:list={['status-note', className]}>
+  <span class="status-note__star" aria-hidden="true">*</span>
+  <span class="status-note__text"><slot /></span>
+</span>
