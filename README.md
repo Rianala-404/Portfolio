@@ -2,7 +2,7 @@
 
 Site personnel de **Rianala**, développeur & consultant informatique freelance (sites et applications web, applications mobiles, refonte et conseil). Une page éditoriale sur papier clair, quelques motifs ASCII animés qui racontent chaque section — et beaucoup de blanc.
 
-> **État : v1.1.** Le site complet est en place : accueil, section Projets et études de cas (activées dès qu'un projet est publié), mentions légales et 404. Il ne manque que le premier vrai projet pour ouvrir la section Projets.
+> **État : v1.2.** Le site complet est en place : accueil, section Projets ouverte avec un premier projet publié — l'étude de cas « Portfolio éditorial » —, mentions légales et 404.
 
 ## Stack
 
@@ -52,7 +52,9 @@ src/
 ├─ components/              # Sections (Hero, Services, Projects, Process…), StatusNote, motifs ASCII
 ├─ content/
 │  ├─ journal/en-ce-moment.md
-│  └─ projets/_modele/      # Modèle de projet en brouillon (non publié)
+│  └─ projets/
+│     ├─ portfolio/         # Premier projet publié (étude de cas + couverture + aperçu mobile)
+│     └─ _modele/           # Modèle de projet en brouillon (non publié)
 ├─ data/site.ts             # Tous les textes de la page, typés
 ├─ layouts/BaseLayout.astro
 ├─ lib/
@@ -134,12 +136,12 @@ Créer un fichier dans `src/pages/` et l'envelopper avec `BaseLayout.astro` (tit
 - **Rayons** : cartes, couvertures et images à 12 px ; boutons et pastilles en pilule.
 - **Prestations** : trois lignes éditoriales sans cadre (filet supérieur), avec numéro, titre, description en clair, livrables concrets séparés par des points, icône ASCII animée uniforme (17 × 7, 4 trames). Sur mobile, le titre se place à gauche de l'icône (réduite à 12 px) et la description passe dessous en pleine largeur.
 - **Mobile** : menu en `<dialog>` avec options resserrées (24–26 px) et filets fins, terminal du hero complet (les 5 lignes tiennent de 320 à 1440 px grâce à une taille proportionnelle), journal avec illustration rangée en bas à droite de la carte, email jamais coupé sur deux lignes.
-- **Projets** : cartes en grille (une seule colonne centrée sur 760 px s'il n'y a qu'un projet, deux colonnes au-delà), couverture 16/10 optimisée, tags mono, titre serif. L'étude de cas reprend le langage éditorial : fil d'Ariane, grand titre, boutons démo/code, couverture pleine largeur, fiche projet à gauche (faits + résultat), prose Markdown à droite, bloc CTA contact et lien vers le projet suivant.
+- **Projets** : cartes en grille (une seule colonne de 760 px alignée sur la grille s'il n'y a qu'un projet, deux colonnes au-delà), couverture 16/10 optimisée, tags mono, titre serif. L'étude de cas reprend le langage éditorial : fil d'Ariane, grand titre, boutons démo/code, couverture pleine largeur, fiche projet à gauche (faits + résultat), prose Markdown à droite, bloc CTA contact et lien vers le projet suivant.
 - **En-tête** : fixée en haut de page, opaque (fond papier uni, filet bas), sans flou ni transparence.
 - **Note de disponibilité** : un astérisque menthe et une phrase en italique (`* Disponible à temps plein`), façon note de marge — pas de pastille à point clignotant.
 - **Lettrine** : le « J » d'À propos utilise `initial-letter: 3` (3 lignes, 2 sur mobile) avec un repli en `float` pour les navigateurs sans cette propriété.
 - **ASCII animés** : chaque motif est décoratif (`aria-hidden`), à largeur de caractères fixe.
-  - **Terminal du hero** : frappe unique, puis curseur clignotant. Largeur et hauteur sont réservées (44 caractères, 5 lignes) : le rail pastel ne bouge jamais pendant la frappe.
+  - **Terminal du hero** : frappe unique, puis curseur clignotant. Largeur et hauteur sont réservées (40 caractères, 5 lignes) : le rail pastel ne bouge jamais pendant la frappe. Sur mobile, la taille de police est proportionnelle à la largeur pour que les 5 lignes complètes tiennent dès 320 px.
   - **Icônes des prestations** : trois scènes ASCII animées de dimensions identiques (17 colonnes × 7 lignes, 4 trames) — fenêtre de navigateur où s'écrit « web » (`Sites & applications web`), téléphone dont l'écran affiche « APP » avec curseur puis étincelle (`Applications mobiles`), refonte v1 → v2 dont la barre de progression se remplit (`Refonte, maintenance & conseil`).
   - **Déroulé** : le connecteur `[01] … [04]` fait circuler la flèche active.
   - **Journal** : la vapeur de la tasse alterne deux images.
@@ -163,9 +165,9 @@ Créer un fichier dans `src/pages/` et l'envelopper avec `BaseLayout.astro` (tit
 pnpm test
 ```
 
-- `tests/site.spec.ts` : structure et métadonnées, thème clair unique (même système en sombre) et en-tête fixe opaque, trames ASCII animées (prestations, déroulé, bulle de message), stabilité du terminal pendant la frappe, FAQ, liens et ancres, absence de débordement horizontal de 320 à 1440 px, pages secondaires, absence de section Projets tant qu'aucun projet n'est publié, sans JavaScript, mouvement réduit, CSP et zéro requête tierce. *(Les pages Projets et étude de cas ont été vérifiées avec un projet de démonstration temporaire, non conservé dans le dépôt.)*
+- `tests/site.spec.ts` : structure et métadonnées, thème clair unique (même système en sombre) et en-tête fixe opaque, trames ASCII animées (prestations, déroulé, bulle de message), stabilité du terminal pendant la frappe, FAQ, liens et ancres, absence de débordement horizontal de 320 à 1440 px, pages secondaires (mentions légales, étude de cas publiée, 404), sitemap et lisibilité mobile de l'étude de cas à 320 px, sans JavaScript, mouvement réduit, CSP et zéro requête tierce.
 - `tests/mobile.spec.ts` : menu mobile (focus, Échap, navigation, taille des options), CTA contact, terminal complet sans débordement à 320 px, prestations / journal / email sans casse à 320 et 390 px.
-- `tests/a11y.spec.ts` : axe-core (WCAG 2.2 AA) sur l'accueil, les mentions légales, la 404 et le menu mobile ouvert.
+- `tests/a11y.spec.ts` : axe-core (WCAG 2.2 AA) sur l'accueil, les mentions légales, l'étude de cas, la 404 et le menu mobile ouvert.
 
 Le serveur de test (`scripts/serve-dist.mjs`) sert `dist/` en appliquant `dist/_headers`, ce qui permet de tester la CSP réelle.
 

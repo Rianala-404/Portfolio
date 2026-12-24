@@ -16,6 +16,12 @@ test.describe('Accessibilité (axe-core, WCAG 2.2 AA)', () => {
     expect(results.violations).toEqual([]);
   });
 
+  test('étude de cas', async ({ page }) => {
+    await page.goto('/projets/portfolio/');
+    const results = await new AxeBuilder({ page }).withTags(axeTags).analyze();
+    expect(results.violations).toEqual([]);
+  });
+
   test('page 404', async ({ page }) => {
     await page.goto('/404.html');
     const results = await new AxeBuilder({ page }).withTags(axeTags).analyze();

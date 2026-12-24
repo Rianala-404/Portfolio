@@ -40,6 +40,7 @@ test.describe('Page d’accueil', () => {
 
     for (const id of [
       'prestations',
+      'projets',
       'deroule',
       'journal',
       'a-propos',
@@ -53,9 +54,15 @@ test.describe('Page d’accueil', () => {
     // Aucune mention « sur devis » sur la page.
     expect(await page.locator('body').innerText()).not.toMatch(/sur devis/i);
 
-    // La section Projets reste masquée tant qu’aucun projet n’est publié.
-    await expect(page.locator('#projets')).toHaveCount(0);
-    await expect(page.locator('a[href="/#projets"]')).toHaveCount(0);
+    // La section Projets expose le premier projet publié.
+    await expect(page.locator('#projets')).toBeVisible();
+    await expect(page.locator('.project-card')).toHaveCount(1);
+    await expect(page.locator('.project-card__link')).toHaveAttribute(
+      'href',
+      '/projets/portfolio/',
+    );
+    await expect(page.locator('.project-card__title')).toHaveText('Portfolio éditorial');
+    await expect(page.locator('.site-nav a[href="/#projets"]')).toHaveText('Projets');
 
     // Le brouillon de modèle ne doit jamais apparaître.
     await expect(page.locator('body')).not.toContainText('Modèle de projet');
@@ -294,7 +301,7 @@ test.describe('Page d’accueil', () => {
     }
   });
 
-  test('pages secondaires : mentions légales et 404', async ({ page }) => {
+  test('pages secondaires : mentions légales, étude de cas et 404', async ({ page }) => {
     let response = await page.goto('/mentions-legales/');
     expect(response?.status()).toBe(200);
     await expect(page.locator('h1')).toHaveText('Mentions légales');
@@ -302,6 +309,20 @@ test.describe('Page d’accueil', () => {
       'href',
       'https://rianala-portfolio.pages.dev/mentions-legales/',
     );
+
+    response = await page.goto('/projets/portfolio/');
+    expect(response?.status()).toBe(200);
+    await expect(page.locator('h1')).toHaveText('Portfolio éditorial');
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
+      'href',
+      'https://rianala-portfolio.pages.dev/projets/portfolio/',
+    );
+    await expect(page.locator('meta[property="og:image"]')).toHaveAttribute(
+      'content',
+      /^https:\/\/rianala-portfolio\.pages\.dev\/_astro\/couverture\..+\.png$/,
+    );
+    await expect(page.locator('.project__gallery img')).toHaveCount(1);
+    await expect(page.locator('.project__footer a[href="/#contact"]')).toBeVisible();
 
     response = await page.goto('/404.html');
     expect(response?.status()).toBe(200);
@@ -312,6 +333,26 @@ test.describe('Page d’accueil', () => {
     );
     await expect(page.locator('.not-found a[href="/"]')).toBeVisible();
     await expect(page.locator('.ghost')).toBeVisible();
+  });
+
+  test('sitemap et étude de cas : projet publié référencé, lisible sur mobile', async ({
+    page,
+  }) => {
+    const sitemap = await page.request.get('/sitemap-0.xml');
+    expect(sitemap.status()).toBe(200);
+    const xml = await sitemap.text();
+    expect(xml).toContain('https://rianala-portfolio.pages.dev/');
+    expect(xml).toContain('https://rianala-portfolio.pages.dev/mentions-legales/');
+    expect(xml).toContain('https://rianala-portfolio.pages.dev/projets/portfolio/');
+
+    await page.setViewportSize({ width: 320, height: 700 });
+    await page.goto('/projets/portfolio/');
+    await expect(page.locator('h1')).toBeVisible();
+    const overflow = await page.evaluate(() => ({
+      scrollWidth: document.documentElement.scrollWidth,
+      innerWidth: window.innerWidth,
+    }));
+    expect(overflow.scrollWidth).toBeLessThanOrEqual(overflow.innerWidth);
   });
 });
 
@@ -343,7 +384,7 @@ test.describe('Sans JavaScript', () => {
 
     // Les contrôles qui dépendent de JS ne sont pas affichés ; les liens du pied de page prennent le relais.
     await expect(page.locator('.menu-toggle')).toBeHidden();
-    await expect(page.locator('.site-footer__nav a')).toHaveCount(4);
+    await expect(page.locator('.site-footer__nav a')).toHaveCount(5);
   });
 });
 
