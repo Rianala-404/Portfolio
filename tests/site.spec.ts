@@ -83,7 +83,7 @@ test.describe('Page d’accueil', () => {
 
     await expect(html).not.toHaveAttribute('data-theme', /.*/);
     await expect(page.locator('[data-theme-toggle]')).toHaveCount(0);
-    await expect(page.locator('meta[name="theme-color"]')).toHaveAttribute('content', '#F8F4EA');
+    await expect(page.locator('meta[name="theme-color"]')).toHaveAttribute('content', '#FCFAF5');
 
     const themeState = await page.evaluate(() => ({
       colorScheme: getComputedStyle(document.documentElement).colorScheme,
@@ -92,8 +92,8 @@ test.describe('Page d’accueil', () => {
     }));
     expect(themeState).toEqual({
       colorScheme: 'light',
-      bodyBackground: 'rgb(248, 244, 234)',
-      bodyColor: 'rgb(28, 26, 22)',
+      bodyBackground: 'rgb(252, 250, 245)',
+      bodyColor: 'rgb(46, 42, 36)',
     });
 
     const headerStyle = await header.evaluate((element) => {
@@ -105,7 +105,7 @@ test.describe('Page d’accueil', () => {
       };
     });
     expect(headerStyle.position).toBe('sticky');
-    expect(headerStyle.background).toBe('rgb(248, 244, 234)');
+    expect(headerStyle.background).toBe('rgb(252, 250, 245)');
     expect(headerStyle.backdrop === 'none' || headerStyle.backdrop === '').toBe(true);
 
     await page.evaluate(() => window.scrollTo(0, 1400));
@@ -186,6 +186,16 @@ test.describe('Page d’accueil', () => {
     expect(after.y).toBeCloseTo(before.y, 0);
     expect(after.width).toBeCloseTo(before.width, 0);
     expect(after.height).toBeCloseTo(before.height, 0);
+  });
+
+  test('cartes de prestation : rayon discret de 12 px', async ({ page }) => {
+    await page.goto('/');
+    const radii = await page.evaluate(() =>
+      [...document.querySelectorAll('.service-card')].map(
+        (card) => getComputedStyle(card).borderRadius,
+      ),
+    );
+    expect(radii).toEqual(['12px', '12px', '12px']);
   });
 
   test('FAQ : accordéon natif, une seule réponse ouverte', async ({ page }) => {
@@ -278,7 +288,7 @@ test.describe('Sans JavaScript', () => {
     await expect(page.locator('h1')).toBeVisible();
     await expect(page.locator('html')).not.toHaveClass(/\bjs\b/);
     expect(await page.evaluate(() => getComputedStyle(document.body).backgroundColor)).toBe(
-      'rgb(248, 244, 234)',
+      'rgb(252, 250, 245)',
     );
 
     const terminal = page.locator('[data-terminal-full]');

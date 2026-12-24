@@ -5,14 +5,14 @@
   color-scheme: light;
 
   /* Couleurs */
-  --bg: #f8f4ea;
-  --surface: #fffcf5;
-  --surface-2: #f1ebdd;
-  --ink: #1c1a16;
-  --ink-soft: #5c574d;
-  --line: #e0d8c8;
-  --line-strong: #c8bca6;
-  --ui-border: #8a8375;
+  --bg: #fcfaf5;
+  --surface: #fffefb;
+  --surface-2: #f4f0e7;
+  --ink: #2e2a24;
+  --ink-soft: #655f54;
+  --line: #e8e2d7;
+  --line-strong: #d1c9b8;
+  --ui-border: #90897c;
 
   /* Pastels décoratifs */
   --mint: #6fd6b9;
@@ -24,16 +24,16 @@
   --lilac-text: #5b44a8;
   --peach-text: #a4522b;
 
-  --mint-wash: #e6f4ee;
-  --lilac-wash: #eee9fb;
-  --peach-wash: #fbede4;
+  --mint-wash: #e9f5f0;
+  --lilac-wash: #f0ecfb;
+  --peach-wash: #fcf0e9;
 
   --selection-bg: #6fd6b9;
-  --selection-ink: #1c1a16;
+  --selection-ink: #2e2a24;
   --focus: #5b44a8;
 
   /* Bande de clôture (contact + pied de page) */
-  --band-bg: #1c1a16;
+  --band-bg: #2e2a24;
 
   /* Typographie */
   --font-serif: "Newsreader", Georgia, "Times New Roman", serif;
@@ -68,7 +68,7 @@
 
   /* Rayons */
   --radius-sm: 8px;
-  --radius-card: 16px;
+  --radius-card: 12px;
   --radius-pill: 999px;
 
   /* Mouvement */
@@ -87,19 +87,19 @@
 /* La bande de clôture remappe les tokens : les composants partagés s'y adaptent seuls. */
 .band {
   --bg: var(--band-bg);
-  --surface: rgba(248, 244, 234, 0.06);
-  --surface-2: rgba(248, 244, 234, 0.1);
-  --ink: #f8f4ea;
-  --ink-soft: #c9c2b4;
-  --line: rgba(248, 244, 234, 0.16);
-  --line-strong: rgba(248, 244, 234, 0.34);
-  --ui-border: rgba(248, 244, 234, 0.5);
+  --surface: rgba(252, 250, 245, 0.06);
+  --surface-2: rgba(252, 250, 245, 0.1);
+  --ink: #fcfaf5;
+  --ink-soft: #cdc7bb;
+  --line: rgba(252, 250, 245, 0.16);
+  --line-strong: rgba(252, 250, 245, 0.34);
+  --ui-border: rgba(252, 250, 245, 0.5);
   --mint-text: #6fd6b9;
   --lilac-text: #b49bf0;
   --peach-text: #f6a47c;
   --focus: #b49bf0;
   --selection-bg: #6fd6b9;
-  --selection-ink: #1c1a16;
+  --selection-ink: #2e2a24;
 
   background-color: var(--band-bg);
   color: var(--ink);

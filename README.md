@@ -128,9 +128,10 @@ Créer un fichier dans `src/pages/` et l'envelopper avec `BaseLayout.astro` (tit
 
 ## Design system
 
-- **Palette définitive** dans `src/styles/tokens.css` : papier chaud `#F8F4EA`, surfaces `#FFFCF5`, encre `#1C1A16`, encre douce `#5C574D`, filets `#E0D8C8`, pastels menthe `#6FD6B9`, lilas `#B49BF0`, pêche `#F6A47C`. Les pastels bruts sont réservés au décor et à la bande encre ; sur papier, les accents lisibles passent par `--mint-text`, `--lilac-text`, `--peach-text`.
-- **Bande de clôture** : le contact et le pied de page reposent sur un fond encre (`#1C1A16`) avec un filet dégradé menthe → lilas → pêche. Les tokens sont remappés dans `.band` pour que les composants partagés (titres de section, note de statut) s'adaptent seuls.
+- **Palette définitive** dans `src/styles/tokens.css` : papier clair `#FCFAF5`, surfaces `#FFFEFB`, encre adoucie `#2E2A24`, encre douce `#655F54`, filets `#E8E2D7`, pastels menthe `#6FD6B9`, lilas `#B49BF0`, pêche `#F6A47C`. Le fond a été éclairci et l’encre légèrement adoucie (contraste ~13,7:1 au lieu de ~15,8:1) pour limiter la fatigue visuelle sans descendre sous les seuils AA. Les pastels bruts sont réservés au décor et à la bande encre ; sur papier, les accents lisibles passent par `--mint-text`, `--lilac-text`, `--peach-text`.
+- **Bande de clôture** : le contact et le pied de page reposent sur un fond encre adoucie (`#2E2A24`) avec un filet dégradé menthe → lilas → pêche. Les tokens sont remappés dans `.band` pour que les composants partagés (titres de section, note de statut) s'adaptent seuls.
 - **Typographie** : Newsreader pour les titres et le texte, IBM Plex Mono pour les labels, boutons, tags et ASCII.
+- **Rayons** : cartes, couvertures et images à 12 px ; boutons et pastilles en pilule.
 - **Projets** : cartes en grille (une seule colonne centrée sur 760 px s'il n'y a qu'un projet, deux colonnes au-delà), couverture 16/10 optimisée, tags mono, titre serif. L'étude de cas reprend le langage éditorial : fil d'Ariane, grand titre, boutons démo/code, couverture pleine largeur, fiche projet à gauche (faits + résultat), prose Markdown à droite, bloc CTA contact et lien vers le projet suivant.
 - **En-tête** : fixée en haut de page, opaque (fond papier uni, filet bas), sans flou ni transparence.
 - **Note de disponibilité** : un astérisque menthe et une phrase en italique (`* Disponible à temps plein`), façon note de marge — pas de pastille à point clignotant.
