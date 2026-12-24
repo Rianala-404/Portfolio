@@ -27,6 +27,7 @@ test.describe('Page d’accueil', () => {
       'content',
       /Sites et applications web, applications mobiles/,
     );
+    expect((await metaDescription.getAttribute('content'))?.length ?? 0).toBeLessThanOrEqual(160);
 
     await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
       'href',

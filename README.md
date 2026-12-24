@@ -154,7 +154,7 @@ Créer un fichier dans `src/pages/` et l'envelopper avec `BaseLayout.astro` (tit
 
 - **CSP stricte** : `default-src 'self'`, `script-src 'self'` + hash SHA-256 du JSON-LD, `style-src 'self'`, `frame-ancestors 'none'`. Aucun script ni style inline (hors JSON-LD). L'intégration `cspJsonLdHashes()` dans `astro.config.mjs` calcule le hash des blocs JSON-LD au build et l'injecte dans `dist/_headers`.
 - **Assets** : scripts externalisés (`vite.build.assetsInlineLimit: 0`), styles externalisés (`inlineStylesheets: 'never'`), polices locales, aucune requête tierce, aucun cookie, aucune analytics.
-- **En-têtes** : HSTS, `nosniff`, `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy`, `Cross-Origin-Opener-Policy`, cache long pour `/fonts/*` et `/_astro/*`.
+- **En-têtes** : HSTS, `nosniff`, `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy`, `Cross-Origin-Opener-Policy`, `Cross-Origin-Resource-Policy: cross-origin` (pour que les images Open Graph s'affichent aussi dans les aperçus de partage côté client), cache long pour `/fonts/*` et `/_astro/*`.
 - **Accessibilité** : contrastes AA vérifiés, focus visible, accordéon FAQ natif (`<details name="faq">`), menu mobile en `<dialog>` natif, lien d'évitement, tests axe-core sur l'accueil, les pages secondaires et le menu ouvert.
 - **Sans JavaScript** : la page reste lisible et navigable (liens dans le pied de page, terminal et trames ASCII statiques).
 - **Référencement** : title/description par page, canonical, Open Graph/Twitter, JSON-LD `Person` + `ProfessionalService`, sitemap, `robots.txt`, `lang="fr"`.

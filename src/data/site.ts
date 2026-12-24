@@ -13,7 +13,7 @@ export const site = {
 export const meta = {
   title: 'Rianala — Développeur & consultant informatique freelance',
   description:
-    'Sites et applications web, applications mobiles, refonte et conseil informatique\u00a0: des outils numériques sur mesure. Disponible à temps plein pour des missions freelance.',
+    'Sites et applications web, applications mobiles, refonte et conseil informatique\u00a0: des outils numériques sur mesure. Disponible pour des missions freelance.',
   ogImage: '/og-default.png',
 } as const;
 
