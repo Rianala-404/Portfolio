@@ -21,31 +21,28 @@ const { number } = Astro.props;
       accent="mint"
     />
 
-    <div class="services__grid">
+    <div class="services__list">
       {
         services.map((service, index) => (
           <article class="service">
-            <div class="service__top">
-              <AsciiIcon name={service.icon} />
-              <span class="service__index mono" aria-hidden="true">
-                {String(index + 1).padStart(2, '0')}
-              </span>
+            <span class="service__num mono" aria-hidden="true">
+              {String(index + 1).padStart(2, '0')}
+            </span>
+
+            <div class="service__body">
+              <h3 class="service__title">{service.title}</h3>
+              <p class="service__description">{service.description}</p>
+              <ul class="service__items" role="list">
+                {service.items.map((item) => (
+                  <li>{item}</li>
+                ))}
+              </ul>
             </div>
 
-            <h3 class="service__title">{service.title}</h3>
-            <p class="service__hook">{service.hook}</p>
-
-            <ul class="service__keywords" role="list">
-              {service.keywords.map((keyword) => (
-                <li>
-                  <span class="tag">{keyword}</span>
-                </li>
-              ))}
-            </ul>
-
-            <p class="service__footer">
-              <span class="tag">{service.tag}</span>
-            </p>
+            <div class="service__aside">
+              <AsciiIcon name={service.icon} />
+              <span class="service__price mono">{service.price}</span>
+            </div>
           </article>
         ))
       }
@@ -58,68 +55,91 @@ const { number } = Astro.props;
 </section>
 
 <style>
-  .services__grid {
+  .services__list {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 32px 48px;
   }
 
   .service {
-    display: flex;
-    flex-direction: column;
-    padding-top: 22px;
+    display: grid;
+    grid-template-areas: 'num body aside';
+    grid-template-columns: 3rem minmax(0, 1fr) auto;
+    column-gap: 24px;
+    align-items: start;
+    padding-block: 32px;
     border-top: 1px solid var(--line-strong);
   }
 
-  .service__top {
-    display: flex;
-    align-items: flex-start;
-    justify-content: space-between;
-    gap: 16px;
-    margin-bottom: 1.5rem;
-  }
-
-  .service__index {
-    padding-top: 4px;
+  .service__num {
+    grid-area: num;
+    padding-top: 0.55rem;
     color: var(--ink-soft);
-    font-size: 0.75rem;
+    font-size: 0.8125rem;
     font-weight: 500;
     line-height: 1.4;
     letter-spacing: 0.08em;
   }
 
+  .service__body {
+    grid-area: body;
+    min-width: 0;
+  }
+
   .service__title {
-    max-width: 16ch;
-    min-height: 2.4em;
-    font-size: 1.5rem;
+    font-size: clamp(1.375rem, 2.2vw, 1.75rem);
     font-weight: 600;
     line-height: 1.2;
     letter-spacing: -0.01em;
   }
 
-  .service__hook {
-    max-width: 34ch;
-    min-height: 3em;
-    margin-top: 0.75rem;
-    color: var(--ink-soft);
+  .service__description {
+    max-width: 64ch;
+    margin-top: 0.55rem;
+    color: var(--ink);
     font-size: 1.0625rem;
-    font-style: italic;
-    line-height: 1.5;
+    line-height: 1.65;
   }
 
-  .service__keywords {
+  .service__items {
     display: flex;
     flex-wrap: wrap;
-    gap: 4px 12px;
-    margin: 1.25rem 0 0;
+    align-items: center;
+    gap: 2px 18px;
+    margin: 0.95rem 0 0;
     padding: 0;
     color: var(--ink-soft);
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+    line-height: 1.6;
     list-style: none;
   }
 
-  .service__footer {
-    margin-top: auto;
-    padding-top: 1.5rem;
+  .service__items li {
+    display: inline-flex;
+    align-items: baseline;
+  }
+
+  .service__items li::before {
+    content: '·';
+    margin-right: 0.55em;
+    color: var(--line-strong);
+  }
+
+  .service__aside {
+    grid-area: aside;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 10px;
+    padding-top: 2px;
+  }
+
+  .service__price {
+    color: var(--ink-soft);
+    font-size: 0.75rem;
+    font-weight: 500;
+    line-height: 1.5;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
   }
 
   .services__note {
@@ -129,32 +149,27 @@ const { number } = Astro.props;
     line-height: 1.6;
   }
 
-  @media (max-width: 959px) {
-    .services__grid {
-      grid-template-columns: 1fr;
-      gap: 36px;
-    }
-
+  @media (max-width: 899px) {
     .service {
-      padding-top: 20px;
+      grid-template-areas:
+        'num aside'
+        'body body';
+      grid-template-columns: 2.25rem minmax(0, 1fr);
+      column-gap: 12px;
+      row-gap: 14px;
+      padding-block: 26px;
     }
 
-    .service__top {
-      margin-bottom: 1.25rem;
+    .service__num {
+      padding-top: 0.35rem;
     }
 
-    .service__title,
-    .service__hook {
-      min-height: 0;
+    .service__description {
+      max-width: none;
     }
 
-    .service__keywords {
-      margin-top: 1rem;
-    }
-
-    .service__footer {
-      margin-top: 0;
-      padding-top: 1.25rem;
+    .service__aside {
+      padding-top: 0;
     }
   }
 </style>

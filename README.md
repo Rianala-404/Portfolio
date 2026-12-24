@@ -132,7 +132,7 @@ Créer un fichier dans `src/pages/` et l'envelopper avec `BaseLayout.astro` (tit
 - **Bande de clôture** : le contact et le pied de page reposent sur un fond encre adoucie (`#2E2A24`) avec un filet dégradé menthe → lilas → pêche. Les tokens sont remappés dans `.band` pour que les composants partagés (titres de section, note de statut) s'adaptent seuls.
 - **Typographie** : Newsreader pour les titres et le texte, IBM Plex Mono pour les labels, boutons, tags et ASCII.
 - **Rayons** : cartes, couvertures et images à 12 px ; boutons et pastilles en pilule.
-- **Prestations** : trois colonnes éditoriales sans cadre (simple filet supérieur), avec icône ASCII animée + numéro, titre, accroche en italique, mots-clés `[ … ]` et mention « Sur devis ».
+- **Prestations** : trois lignes éditoriales sans cadre (filet supérieur), avec numéro, titre, description en clair, livrables concrets séparés par des points, icône ASCII animée uniforme (17 × 5, 4 trames) et mention « Sur devis ».
 - **Projets** : cartes en grille (une seule colonne centrée sur 760 px s'il n'y a qu'un projet, deux colonnes au-delà), couverture 16/10 optimisée, tags mono, titre serif. L'étude de cas reprend le langage éditorial : fil d'Ariane, grand titre, boutons démo/code, couverture pleine largeur, fiche projet à gauche (faits + résultat), prose Markdown à droite, bloc CTA contact et lien vers le projet suivant.
 - **En-tête** : fixée en haut de page, opaque (fond papier uni, filet bas), sans flou ni transparence.
 - **Note de disponibilité** : un astérisque menthe et une phrase en italique (`* Disponible à temps plein`), façon note de marge — pas de pastille à point clignotant.

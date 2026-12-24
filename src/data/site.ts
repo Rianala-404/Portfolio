@@ -32,9 +32,9 @@ export type ServiceIcon = 'terminal' | 'mobile' | 'spark';
 export interface Service {
   icon: ServiceIcon;
   title: string;
-  hook: string;
-  keywords: string[];
-  tag: string;
+  description: string;
+  items: string[];
+  price: string;
 }
 
 export const servicesIntro = {
@@ -50,23 +50,26 @@ export const services: Service[] = [
   {
     icon: 'terminal',
     title: 'Sites & applications web',
-    hook: 'Un site qui inspire confiance, un outil qui vous ressemble.',
-    keywords: ['Sites vitrines', 'Outils métier', 'Espaces clients'],
-    tag: 'Sur devis',
+    description:
+      'Sites vitrines, espaces clients ou outils métier sur mesure\u00a0: je conçois votre projet de la base de données à l’interface, avec le souci d’un résultat simple à utiliser au quotidien.',
+    items: ['Site vitrine', 'Landing page', 'Espace client', 'Outil métier'],
+    price: 'Sur devis',
   },
   {
     icon: 'mobile',
     title: 'Applications mobiles',
-    hook: 'Votre service à portée de poche, simple à utiliser partout.',
-    keywords: ['Android', 'iOS', 'PWA'],
-    tag: 'Sur devis',
+    description:
+      'Une application pour vos clients ou vos équipes, sur Android et iOS — ou une web app installable (PWA) — avec un parcours clair et des écrans pensés pour le terrain.',
+    items: ['Android', 'iOS', 'PWA', 'Publication sur les stores'],
+    price: 'Sur devis',
   },
   {
     icon: 'spark',
     title: 'Refonte, maintenance & conseil',
-    hook: 'Votre existant mérite mieux que de repartir de zéro.',
-    keywords: ['Audit', 'Performance', 'Évolutions'],
-    tag: 'Sur devis',
+    description:
+      'Un site lent, daté ou difficile à faire évoluer\u00a0? Je le remets à niveau, j’assure ses évolutions dans la durée et je vous aide à décider de la suite, sans jargon.',
+    items: ['Audit', 'Performance', 'Accessibilité', 'Évolutions'],
+    price: 'Sur devis',
   },
 ];
 
