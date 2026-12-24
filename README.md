@@ -157,7 +157,7 @@ Créer un fichier dans `src/pages/` et l'envelopper avec `BaseLayout.astro` (tit
 - **En-têtes** : HSTS, `nosniff`, `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy`, `Cross-Origin-Opener-Policy`, `Cross-Origin-Resource-Policy: cross-origin` (pour que les images Open Graph s'affichent aussi dans les aperçus de partage côté client), cache long pour `/fonts/*` et `/_astro/*`.
 - **Accessibilité** : contrastes AA vérifiés, focus visible, accordéon FAQ natif (`<details name="faq">`), menu mobile en `<dialog>` natif, lien d'évitement, tests axe-core sur l'accueil, les pages secondaires et le menu ouvert.
 - **Sans JavaScript** : la page reste lisible et navigable (liens dans le pied de page, terminal et trames ASCII statiques).
-- **Référencement** : title/description par page, canonical, Open Graph/Twitter, JSON-LD `Person` + `ProfessionalService`, sitemap, `robots.txt`, `lang="fr"`.
+- **Référencement** : title/description par page (description ≤ 160 caractères pour la recherche, description sociale dédiée ≤ 125 caractères), canonical, Open Graph/Twitter, JSON-LD `Person` + `ProfessionalService`, sitemap, `robots.txt`, `lang="fr"`. Une clé IndexNow (`public/<clé>.txt`) permet de signaler les nouvelles URLs à Bing et aux moteurs partenaires sans compte.
 
 ## Tests
 
@@ -186,7 +186,7 @@ Le site est prévu pour être hébergé **gratuitement** sur Cloudflare Pages, s
    - **Variables d’environnement** : `NODE_VERSION=24.24.0` et `PNPM_VERSION=12.30.1` (le lockfile est généré avec pnpm 12, or l’image Cloudflare utilise pnpm 10 par défaut).
 4. Chaque `git push` sur `main` redéploie automatiquement ; chaque pull request obtient une préversion gratuite.
 5. Email de contact : adresse Gmail dédiée `mamitiana.rianalaa@gmail.com` (pas d’alias de domaine).
-6. Après mise en ligne : vérifier l’accueil, `/mentions-legales/`, une URL inexistante (404) et le lien email ; optionnellement Search Console / Bing (ajouter `https://rianala-portfolio.pages.dev`, envoyer `https://rianala-portfolio.pages.dev/sitemap-index.xml`) et tester la carte Open Graph (LinkedIn Post Inspector, opengraph.xyz).
+6. Après mise en ligne : vérifier l’accueil, `/mentions-legales/`, `/projets/portfolio/`, une URL inexistante (404) et le lien email ; déclarer le site dans Google Search Console / Bing Webmaster Tools (connexion requise) et y envoyer `https://rianala-portfolio.pages.dev/sitemap-index.xml` ; tester la carte Open Graph (LinkedIn Post Inspector, opengraph.xyz).
 
 **Coût : 0 €** — GitHub public, GitHub Actions, Cloudflare Pages, email gratuit, aucune analytics. Un domaine personnalisé (`rianala.dev`) reste une option payante plus tard : il suffira de l’ajouter dans Pages, de mettre à jour `site` (`astro.config.mjs`), `site.url` (`src/data/site.ts`) et les tests ; `robots.txt` et le sitemap suivent automatiquement.
 
