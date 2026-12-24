@@ -1,6 +1,6 @@
 export const site = {
   name: 'Rianala',
-  role: 'Développeur full-stack freelance',
+  role: 'Développeur & consultant informatique freelance',
   url: 'https://rianala-portfolio.pages.dev',
   email: 'mamitiana.rianalaa@gmail.com',
   mailtoSubject: 'Bonjour Rianala, parlons de mon projet',
@@ -12,22 +12,22 @@ export const site = {
 } as const;
 
 export const meta = {
-  title: 'Rianala — Développeur full-stack freelance',
+  title: 'Rianala — Développeur & consultant informatique freelance',
   description:
-    'Applications et sites web sur mesure, de la base de données à l’interface. Disponible à temps plein pour des missions freelance, sur devis.',
+    'Sites et applications web, applications mobiles, refonte et conseil informatique\u00a0: des outils numériques sur mesure. Disponible à temps plein, missions sur devis.',
   ogImage: '/og-default.png',
 } as const;
 
 export const hero = {
-  eyebrow: 'Développeur full-stack freelance',
+  eyebrow: 'Développeur & consultant informatique freelance',
   titleLead: 'Bonjour, moi c’est',
   titleName: 'Rianala.',
-  lead: 'Je conçois des applications et des sites web sur mesure — de la base de données à l’interface — pour les structures qui veulent un outil fiable, clair et bien fait.',
+  lead: 'Je conçois des outils numériques sur mesure — sites et applications web, applications mobiles, refonte d’outils existants — pour les structures qui veulent une solution fiable, claire et bien faite.',
   secondaryCta: 'Voir comment je travaille',
   micro: 'Réponse sous 48 h ouvrées · Premier échange sans engagement',
 } as const;
 
-export type ServiceIcon = 'terminal' | 'page' | 'spark';
+export type ServiceIcon = 'terminal' | 'mobile' | 'spark';
 
 export interface Service {
   icon: ServiceIcon;
@@ -50,35 +50,35 @@ export const servicesIntro = {
 export const services: Service[] = [
   {
     icon: 'terminal',
-    title: 'Applications web sur mesure',
-    hook: 'Un outil qui épouse votre façon de travailler, pas l’inverse.',
-    body: 'Vous gérez encore tout sur un tableur, ou avec un logiciel qui ne colle pas à vos besoins ? Je conçois l’outil qui vous manque : espace client, outil métier, petite plateforme — de la base de données à l’interface.',
+    title: 'Sites & applications web',
+    hook: 'Un site qui inspire confiance, un outil qui épouse votre façon de travailler.',
+    body: 'Vous avez besoin d’une vitrine claire, d’un espace client ou d’un outil métier qui remplace vos tableurs\u00a0? Je conçois l’ensemble, de la base de données à l’interface, avec le souci d’un outil simple à utiliser au quotidien.',
     bullets: [
-      'Cadrage du besoin et des parcours',
-      'Développement du back-end à l’interface',
-      'Mise en ligne et prise en main',
+      'Sites vitrines, landing pages et espaces clients',
+      'Applications web et outils métier sur mesure',
+      'Mise en ligne, bases du référencement et prise en main',
     ],
     tag: 'Sur devis',
   },
   {
-    icon: 'page',
-    title: 'Sites vitrines & landing pages',
-    hook: 'Un site rapide et soigné, qui inspire confiance au premier regard.',
-    body: 'Présentez votre activité avec un site clair, agréable à lire et pensé pour transformer vos visiteurs en prises de contact — sur mobile comme sur ordinateur.',
+    icon: 'mobile',
+    title: 'Applications mobiles',
+    hook: 'Votre service à portée de poche, pensé pour être utilisé partout.',
+    body: 'Une application pour vos clients ou pour vos équipes, sur Android et iOS\u00a0: un parcours clair, des écrans sobres et une expérience fluide, même sur le terrain.',
     bullets: [
-      'Structure et contenus',
-      'Design sur mesure et responsive',
-      'Mise en ligne et bases du référencement',
+      'Cadrage du parcours et des écrans',
+      'Android, iOS ou web app installable (PWA), selon le besoin',
+      'Publication sur les stores ou diffusion interne',
     ],
     tag: 'Sur devis',
   },
   {
     icon: 'spark',
-    title: 'Refonte, évolutions & maintenance',
+    title: 'Refonte, maintenance & conseil',
     hook: 'Votre existant mérite mieux que de repartir de zéro.',
-    body: 'Un site lent, daté ou difficile à faire vivre ? J’améliore ce que vous avez déjà : performance, accessibilité, corrections, nouvelles fonctionnalités — et je reste disponible pour la suite.',
+    body: 'Un site lent, daté ou difficile à faire vivre\u00a0? Un outil qui ne répond plus vraiment à vos besoins\u00a0? J’améliore ce que vous avez déjà — performance, accessibilité, corrections, nouvelles fonctionnalités — et je vous aide à décider de la suite, sans jargon.',
     bullets: [
-      'Audit et priorisation',
+      'Audit, priorités et conseil',
       'Corrections, performance, accessibilité',
       'Évolutions et suivi dans la durée',
     ],
@@ -131,6 +131,7 @@ export const aboutIntro = {
 
 export const aboutParagraphs = [
   'Je m’appelle Rianala. J’ai obtenu ma licence en développement web à IT University en 2025, et je poursuis aujourd’hui un master en intelligence artificielle et big data avec l’ESTIA et Datum Academy — une formation entièrement en ligne qui me permet de travailler à temps plein en parallèle.',
+  'Aujourd’hui, je suis développeur et consultant informatique freelance\u00a0: je vous aide à choisir la bonne solution — site, application web, application mobile, refonte d’un existant — avant de la construire avec vous.',
   'J’ai fait mes premières armes en entreprise lors d’un stage de trois mois chez Alpha Ciment Madagascar, comme développeur full-stack.',
   'Ce qui me plaît dans ce métier ? Partir d’un problème concret — un tableur devenu ingérable, un site qui ne reflète plus l’activité, une idée encore floue — et en faire un outil qui fonctionne vraiment, que les gens ont envie d’utiliser.',
   'Ce que vous pouvez attendre de moi : des échanges directs, sans jargon ; des étapes visibles, pour que vous sachiez toujours où avance votre projet ; et du code que vous pourrez reprendre facilement, avec des choix que je sais expliquer.',
@@ -184,33 +185,33 @@ export interface FaqItem {
 
 export const faq: FaqItem[] = [
   {
-    question: 'Quel genre de missions acceptez-vous ?',
+    question: 'Quel genre de missions acceptez-vous\u00a0?',
     answer:
-      'Surtout des applications web sur mesure, des sites vitrines ou landing pages, et la refonte ou l’évolution de projets existants. Si votre besoin est encore flou, décrivez-moi simplement votre situation : on verra ensemble ce qui vous serait le plus utile.',
+      'Surtout des sites et applications web, des applications mobiles, ainsi que la refonte, la maintenance et le conseil autour de vos outils existants. Si votre besoin est encore flou, décrivez-moi simplement votre situation\u00a0: on verra ensemble ce qui vous serait le plus utile.',
   },
   {
-    question: 'Comment se déroule une collaboration ?',
+    question: 'Comment se déroule une collaboration\u00a0?',
     answer:
-      'En quatre étapes : un premier échange, un cadrage avec devis, la réalisation par itérations avec des points réguliers, puis la livraison et le suivi. Vous validez chaque jalon avant de passer au suivant.',
+      'En quatre étapes\u00a0: un premier échange, un cadrage avec devis, la réalisation par itérations avec des points réguliers, puis la livraison et le suivi. Vous validez chaque jalon avant de passer au suivant.',
   },
   {
-    question: 'Combien coûte un projet ?',
+    question: 'Combien coûte un projet\u00a0?',
     answer:
       'Chaque projet est différent, donc je travaille sur devis. Après notre premier échange, vous recevez un montant clair et détaillé, sans surprise ni coût caché. Vous restez libre de l’accepter ou non.',
   },
   {
-    question: 'Êtes-vous disponible ?',
+    question: 'Êtes-vous disponible\u00a0?',
     answer: 'Oui, à temps plein. Je peux démarrer une mission dès maintenant.',
   },
   {
-    question: 'Je n’ai pas de cahier des charges, c’est un problème ?',
+    question: 'Je n’ai pas de cahier des charges, c’est un problème\u00a0?',
     answer:
-      'Pas du tout, c’est même très fréquent. Expliquez-moi votre activité, le problème que vous rencontrez et ce que vous aimeriez obtenir : le cadrage fait partie de mon travail.',
+      'Pas du tout, c’est même très fréquent. Expliquez-moi votre activité, le problème que vous rencontrez et ce que vous aimeriez obtenir\u00a0: le cadrage fait partie de mon travail.',
   },
   {
-    question: 'Utilisez-vous l’IA pour développer ?',
+    question: 'Travaillez-vous uniquement pour le web\u00a0?',
     answer:
-      'Oui, comme un copilote : elle m’aide à avancer plus vite sur certaines tâches. Mais c’est moi qui comprends votre besoin, conçois la solution, vérifie ce qui est produit et réponds du résultat livré.',
+      'Non. Le web reste mon point de départ, mais je conçois aussi des applications mobiles — Android, iOS ou web app installable — et j’accompagne la refonte ou l’évolution d’outils existants. On choisit ensemble la solution la plus adaptée à votre besoin, sans dogme technique.',
   },
 ];
 
@@ -235,7 +236,7 @@ export const legal = {
     {
       title: 'Éditeur du site',
       paragraphs: [
-        'ANDRIAMANANTENA Mamitiana Rianala, développeur full-stack freelance.',
+        'ANDRIAMANANTENA Mamitiana Rianala, développeur et consultant informatique freelance.',
         'Résidant à Madagascar. Activité professionnelle non encore immatriculée à ce jour : aucun numéro d’identification d’entreprise n’est disponible. Ces mentions seront complétées dès l’immatriculation.',
         'Contact : mamitiana.rianalaa@gmail.com (aucune adresse postale n’est publiée).',
       ],

@@ -3,9 +3,9 @@ type Token =
 
 const SEQUENCE: Token[] = [
   { kind: 'prompt', text: 'whoami' },
-  { kind: 'output', text: 'rianala — développeur full-stack', color: 'lilac' },
+  { kind: 'output', text: 'rianala — développeur informatique', color: 'lilac' },
   { kind: 'prompt', text: 'cat mission.txt' },
-  { kind: 'output', text: 'des outils web fiables, clairs et bien faits', color: 'peach' },
+  { kind: 'output', text: 'des outils fiables, clairs et bien faits', color: 'peach' },
   { kind: 'prompt', text: '' },
 ];
 

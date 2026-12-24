@@ -2,7 +2,7 @@
 import { renderAscii } from '../lib/ascii';
 
 interface Props {
-  name: 'terminal' | 'page' | 'spark';
+  name: 'terminal' | 'mobile' | 'spark';
 }
 
 const { name } = Astro.props;
@@ -10,7 +10,7 @@ const { name } = Astro.props;
 /**
  * Petites scènes ASCII animées, une par prestation :
  * - « terminal » : un tableau de bord dont les barres et les chiffres évoluent ;
- * - « page » : une page vitrine qui s’écrit, puis un visiteur qui clique le bouton ;
+ * - « mobile » : un téléphone et sa grille d’applications ; une notification arrive, s’ouvre et se valide ;
  * - « spark » : une page ancienne (~~~, v1) modernisée (===, v2) avec barre de progression.
  * Les jetons `{f}…{/}` etc. deviennent des <span> colorés au rendu.
  */
@@ -45,34 +45,34 @@ const framesByIcon: Record<Props['name'], string[]> = {
 {f}|{/} {m}############{/}  {i}+36{/} {f}|{/}
 {f}+-------------------+{/}`,
   ],
-  page: [
+  mobile: [
     `{f}+-------------------+{/}
-{f}|{/} {l}o o o{/}  {f}monsite.fr |{/}
-{f}|-------------------|{/}
-{f}|{/} {i}Votre site{/}{m}_{/}       {f}|{/}
-{f}|                   |{/}
-{f}|                   |{/}
+{f}|{/}  {i}.-------------.{/}  {f}|{/}
+{f}|{/}  {i}|{/}  {l}[][]{/}  {l}[][]{/} {i}|{/}  {f}|{/}
+{f}|{/}  {i}|{/}  {l}[][]{/}  {l}[][]{/} {i}|{/}  {f}|{/}
+{f}|{/}  {i}|{/}             {i}|{/}  {f}|{/}
+{f}|{/}  {i}'-------------'{/}  {f}|{/}
 {f}+-------------------+{/}`,
     `{f}+-------------------+{/}
-{f}|{/} {l}o o o{/}  {f}monsite.fr |{/}
-{f}|-------------------|{/}
-{f}|{/} {i}Votre site{/}        {f}|{/}
-{f}|{/} {f}[{/} {i}Decouvrir{/} {f}]{/}     {f}|{/}
-{f}|{/}               {m}_{/}   {f}|{/}
+{f}|{/}  {i}.-------------.{/}  {f}|{/}
+{f}|{/}  {i}|{/}  {l}[][]{/}   {p}(1){/} {i}|{/}  {f}|{/}
+{f}|{/}  {i}|{/}  {l}[][]{/}  {l}[][]{/} {i}|{/}  {f}|{/}
+{f}|{/}  {i}|{/}             {i}|{/}  {f}|{/}
+{f}|{/}  {i}'-------------'{/}  {f}|{/}
 {f}+-------------------+{/}`,
     `{f}+-------------------+{/}
-{f}|{/} {l}o o o{/}  {f}monsite.fr |{/}
-{f}|-------------------|{/}
-{f}|{/} {i}Votre site{/}        {f}|{/}
-{f}|{/} {f}[{/} {i}Decouvrir{/} {f}]{/}     {f}|{/}
-{f}|{/}           {m}_{/}       {f}|{/}
+{f}|{/}  {i}.-------------.{/}  {f}|{/}
+{f}|{/}  {i}|{/} {p}[!]{/} {i}message{/} {i}|{/}  {f}|{/}
+{f}|{/}  {i}|{/}  {l}[][]{/}  {l}[][]{/} {i}|{/}  {f}|{/}
+{f}|{/}  {i}|{/}             {i}|{/}  {f}|{/}
+{f}|{/}  {i}'-------------'{/}  {f}|{/}
 {f}+-------------------+{/}`,
     `{f}+-------------------+{/}
-{f}|{/} {l}o o o{/}  {f}monsite.fr |{/}
-{f}|-------------------|{/}
-{f}|{/} {i}Votre site{/}        {f}|{/}
-{f}|{/} {l}[ Decouvrir ]{/}     {f}|{/}
-{f}|{/}        {m}_{/}      {p}+1{/}  {f}|{/}
+{f}|{/}  {i}.-------------.{/}  {f}|{/}
+{f}|{/}  {i}|{/}             {i}|{/}  {f}|{/}
+{f}|{/}  {i}|{/}   {i}message{/}   {i}|{/}  {f}|{/}
+{f}|{/}  {i}|{/}    {m}[ ok ]{/}   {i}|{/}  {f}|{/}
+{f}|{/}  {i}'-------------'{/}  {f}|{/}
 {f}+-------------------+{/}`,
   ],
   spark: [
@@ -111,7 +111,7 @@ const framesByIcon: Record<Props['name'], string[]> = {
 
 const frameDelays: Record<Props['name'], number> = {
   terminal: 850,
-  page: 780,
+  mobile: 850,
   spark: 820,
 };
 

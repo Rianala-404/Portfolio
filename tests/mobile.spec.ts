@@ -63,7 +63,9 @@ test.describe('Mobile', () => {
     await page.goto('/');
     await expect(page.locator('.terminal__art--compact')).toBeVisible();
     await expect(page.locator('.terminal__art--full')).toBeHidden();
-    await expect(page.locator('.terminal__art--compact')).toContainText('rianala — full-stack');
+    await expect(page.locator('.terminal__art--compact')).toContainText(
+      'rianala — développeur informatique',
+    );
 
     const overflow = await page.evaluate(() => ({
       scrollWidth: document.documentElement.scrollWidth,

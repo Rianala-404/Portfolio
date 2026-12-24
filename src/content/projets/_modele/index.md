@@ -1,7 +1,7 @@
 ---
 titre: 'Modèle de projet — à dupliquer'
 resume: 'Ce brouillon sert de modèle : duplique ce dossier pour ajouter un projet publié.'
-role: 'Développement full-stack'
+role: 'Conception et développement'
 stack: ['Astro', 'TypeScript']
 duree: '4 semaines'
 annee: 2026

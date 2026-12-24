@@ -16,7 +16,7 @@ test.describe('Page d’accueil', () => {
     const errors = collectErrors(page);
     await page.goto('/');
 
-    await expect(page).toHaveTitle('Rianala — Développeur full-stack freelance');
+    await expect(page).toHaveTitle('Rianala — Développeur & consultant informatique freelance');
     await expect(page.locator('html')).toHaveAttribute('lang', 'fr');
     await expect(page.locator('h1')).toHaveCount(1);
     await expect(page.locator('h1')).toContainText('Bonjour, moi c’est');
@@ -25,7 +25,7 @@ test.describe('Page d’accueil', () => {
     const metaDescription = page.locator('meta[name="description"]');
     await expect(metaDescription).toHaveAttribute(
       'content',
-      /Applications et sites web sur mesure/,
+      /Sites et applications web, applications mobiles/,
     );
 
     await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
@@ -64,7 +64,7 @@ test.describe('Page d’accueil', () => {
       () =>
         document
           .querySelector('[data-terminal-full]')
-          ?.textContent?.includes('des outils web fiables, clairs et bien faits') === true,
+          ?.textContent?.includes('des outils fiables, clairs et bien faits') === true,
       undefined,
       { timeout: 9_000 },
     );
@@ -138,6 +138,7 @@ test.describe('Page d’accueil', () => {
 
     await expect(page.locator('.icon-frames')).toHaveCount(3);
     await expect(firstIcon.locator('pre')).toHaveCount(4);
+    await expect(page.locator('.icon-frames').nth(1).locator('pre')).toHaveCount(4);
     await expect(page.locator('.icon-frames').nth(2).locator('pre')).toHaveCount(5);
 
     await connector.scrollIntoViewIfNeeded();
@@ -176,7 +177,7 @@ test.describe('Page d’accueil', () => {
       () =>
         document
           .querySelector('[data-terminal-full]')
-          ?.textContent?.includes('des outils web fiables, clairs et bien faits') === true,
+          ?.textContent?.includes('des outils fiables, clairs et bien faits') === true,
       undefined,
       { timeout: 9_000 },
     );
@@ -293,7 +294,7 @@ test.describe('Sans JavaScript', () => {
 
     const terminal = page.locator('[data-terminal-full]');
     await expect(terminal).toBeVisible();
-    await expect(terminal).toContainText('des outils web fiables, clairs et bien faits');
+    await expect(terminal).toContainText('des outils fiables, clairs et bien faits');
 
     // Les trames ASCII n’ont pas d’attribut data-frame : la première est visible, sans animation.
     await expect(page.locator('.icon-frames').first()).not.toHaveAttribute('data-frame', /.*/);
@@ -317,8 +318,8 @@ test.describe('Mouvement réduit', () => {
     await page.goto('/');
     const terminal = page.locator('[data-terminal-full]');
     await expect(terminal).toBeVisible();
-    await expect(terminal).toContainText('rianala — développeur full-stack');
-    await expect(terminal).toContainText('des outils web fiables, clairs et bien faits');
+    await expect(terminal).toContainText('rianala — développeur informatique');
+    await expect(terminal).toContainText('des outils fiables, clairs et bien faits');
 
     const animationNames = await page.evaluate(() => {
       const selectors = ['.t-cursor', '.coffee__layer', '.wordmark__cursor'];
