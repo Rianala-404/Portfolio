@@ -57,12 +57,19 @@ test.describe('Page d’accueil', () => {
     expect(await page.locator('body').innerText()).not.toMatch(/sur devis/i);
 
     await expect(page.locator('#projets')).toBeVisible();
-    await expect(page.locator('.project-card')).toHaveCount(1);
-    await expect(page.locator('.project-card__link')).toHaveAttribute(
+    await expect(page.locator('.project-card')).toHaveCount(2);
+    await expect(page.locator('.project-card__link').nth(0)).toHaveAttribute(
       'href',
       '/projets/portfolio/',
     );
-    await expect(page.locator('.project-card__title')).toHaveText('Portfolio éditorial');
+    await expect(page.locator('.project-card__link').nth(1)).toHaveAttribute(
+      'href',
+      '/projets/flowdesk/',
+    );
+    await expect(page.locator('.project-card__title')).toHaveText([
+      'Portfolio éditorial',
+      'FlowDesk',
+    ]);
     await expect(page.locator('.site-nav a[href="/#projets"]')).toHaveText('Projets');
 
     // Le brouillon _modele ne doit pas fuiter.
@@ -355,15 +362,21 @@ test.describe('Page d’accueil', () => {
     expect(xml).toContain('https://rianala-portfolio.pages.dev/');
     expect(xml).toContain('https://rianala-portfolio.pages.dev/mentions-legales/');
     expect(xml).toContain('https://rianala-portfolio.pages.dev/projets/portfolio/');
+    expect(xml).toContain('https://rianala-portfolio.pages.dev/projets/flowdesk/');
 
     await page.setViewportSize({ width: 320, height: 700 });
-    await page.goto('/projets/portfolio/');
-    await expect(page.locator('h1')).toBeVisible();
-    const overflow = await page.evaluate(() => ({
-      scrollWidth: document.documentElement.scrollWidth,
-      innerWidth: window.innerWidth,
-    }));
-    expect(overflow.scrollWidth).toBeLessThanOrEqual(overflow.innerWidth);
+    for (const [path, title] of [
+      ['/projets/portfolio/', 'Portfolio éditorial'],
+      ['/projets/flowdesk/', 'FlowDesk'],
+    ]) {
+      await page.goto(path);
+      await expect(page.locator('h1')).toHaveText(title);
+      const overflow = await page.evaluate(() => ({
+        scrollWidth: document.documentElement.scrollWidth,
+        innerWidth: window.innerWidth,
+      }));
+      expect(overflow.scrollWidth).toBeLessThanOrEqual(overflow.innerWidth);
+    }
   });
 });
 
