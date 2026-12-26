@@ -138,7 +138,7 @@
     font-family: var(--font-mono);
   }
 
-  /* Pause globale quand l'onglet est caché (posé par le script de mouvement). */
+  /* Pause globale quand l'onglet est caché. */
   html[data-page-visible="false"] *,
   html[data-page-visible="false"] *::before,
   html[data-page-visible="false"] *::after {

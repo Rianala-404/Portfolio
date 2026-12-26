@@ -16,7 +16,7 @@ test.describe('Page d’accueil', () => {
     const errors = collectErrors(page);
     await page.goto('/');
 
-    await expect(page).toHaveTitle('Rianala — Développeur & consultant informatique freelance');
+    await expect(page).toHaveTitle('Rianala — Développeur & consultant freelance');
     await expect(page.locator('html')).toHaveAttribute('lang', 'fr');
     await expect(page.locator('h1')).toHaveCount(1);
     await expect(page.locator('h1')).toContainText('Bonjour, moi c’est');
@@ -54,10 +54,8 @@ test.describe('Page d’accueil', () => {
       await expect(page.locator(`#${id}`)).toBeVisible();
     }
 
-    // Aucune mention « sur devis » sur la page.
     expect(await page.locator('body').innerText()).not.toMatch(/sur devis/i);
 
-    // La section Projets expose le premier projet publié.
     await expect(page.locator('#projets')).toBeVisible();
     await expect(page.locator('.project-card')).toHaveCount(1);
     await expect(page.locator('.project-card__link')).toHaveAttribute(
@@ -67,7 +65,7 @@ test.describe('Page d’accueil', () => {
     await expect(page.locator('.project-card__title')).toHaveText('Portfolio éditorial');
     await expect(page.locator('.site-nav a[href="/#projets"]')).toHaveText('Projets');
 
-    // Le brouillon de modèle ne doit jamais apparaître.
+    // Le brouillon _modele ne doit pas fuiter.
     await expect(page.locator('body')).not.toContainText('Modèle de projet');
 
     await expect(page.locator('.hero__actions .btn--primary')).toHaveAttribute('href', '#contact');
@@ -126,7 +124,6 @@ test.describe('Page d’accueil', () => {
       await header.evaluate((element) => Math.round(element.getBoundingClientRect().top)),
     ).toBe(0);
 
-    // Le badge à point clignotant a disparu.
     await expect(page.locator('.status-pill')).toHaveCount(0);
 
     expect(errors).toEqual([]);
@@ -237,7 +234,7 @@ test.describe('Page d’accueil', () => {
     expect(data[1].height).toBeCloseTo(data[0].height, 0);
     expect(data[2].height).toBeCloseTo(data[0].height, 0);
 
-    // Les colonnes n'ont plus de cadre de carte.
+    // Les prestations ne sont pas des cartes.
     const radius = await page
       .locator('.service')
       .first()
@@ -409,7 +406,7 @@ test.describe('Mouvement réduit', () => {
     await page.goto('/');
     const terminal = page.locator('[data-terminal-full]');
     await expect(terminal).toBeVisible();
-    await expect(terminal).toContainText('rianala — développeur informatique');
+    await expect(terminal).toContainText('rianala — développeur freelance');
     await expect(terminal).toContainText('des outils fiables, clairs et bien faits');
 
     const animationNames = await page.evaluate(() => {

@@ -70,7 +70,7 @@ test.describe('Mobile', () => {
 
     const terminal = page.locator('[data-terminal-full]');
     await expect(terminal).toBeVisible();
-    await expect(terminal).toContainText('rianala — développeur informatique');
+    await expect(terminal).toContainText('rianala — développeur freelance');
     await expect(terminal).toContainText('cat mission.txt');
     await expect(terminal).toContainText('des outils fiables, clairs et bien faits');
     await expect(page.locator('.terminal__art--compact')).toHaveCount(0);

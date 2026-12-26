@@ -1,5 +1,4 @@
-/* Design tokens — « Papier & caractères vivants »
-   Thème clair unique : papier chaud, encre, accents pastel. */
+/* Variables du thème clair. */
 
 :root {
   color-scheme: light;
@@ -84,7 +83,7 @@
   }
 }
 
-/* La bande de clôture remappe les tokens : les composants partagés s'y adaptent seuls. */
+/* Bande de clôture (contact + pied de page) : tokens remappés pour le fond encre. */
 .band {
   --bg: var(--band-bg);
   --surface: rgba(252, 250, 245, 0.06);

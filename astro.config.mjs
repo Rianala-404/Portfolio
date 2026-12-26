@@ -6,14 +6,8 @@ import { fileURLToPath } from 'node:url';
 import sitemap from '@astrojs/sitemap';
 import { defineConfig } from 'astro/config';
 
-/**
- * Ajoute les hashes SHA-256 des blocs JSON-LD à la CSP de `dist/_headers`.
- * La CSP reste ainsi `script-src 'self'` sans `unsafe-inline`, tout en
- * autorisant les données structurées intégrées au HTML.
- */
-/**
- * @returns {import('astro').AstroIntegration}
- */
+// Ajoute le hash SHA-256 du JSON-LD à la CSP dans dist/_headers.
+/** @returns {import('astro').AstroIntegration} */
 function cspJsonLdHashes() {
   return {
     name: 'csp-jsonld-hashes',
@@ -80,7 +74,7 @@ export default defineConfig({
   },
   vite: {
     build: {
-      // Les scripts restent des fichiers externes : CSP stricte sans inline.
+      // Scripts externes uniquement (CSP stricte sans inline).
       assetsInlineLimit: 0,
     },
   },

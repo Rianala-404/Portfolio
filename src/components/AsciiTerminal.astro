@@ -4,7 +4,7 @@
 <div class="terminal" aria-hidden="true">
   <pre
     class="terminal__art"
-    data-terminal-full><span class="t-line"><span class="t-prompt">$</span> whoami</span><span class="t-line t-out t-out--lilac">rianala — développeur informatique</span><span class="t-line"><span class="t-prompt">$</span> cat mission.txt</span><span class="t-line t-out t-out--peach">des outils fiables, clairs et bien faits</span><span class="t-line"><span class="t-prompt">$</span> <span class="t-cursor" data-pausable></span></span></pre>
+    data-terminal-full><span class="t-line"><span class="t-prompt">$</span> whoami</span><span class="t-line t-out t-out--lilac">rianala — développeur freelance</span><span class="t-line"><span class="t-prompt">$</span> cat mission.txt</span><span class="t-line t-out t-out--peach">des outils fiables, clairs et bien faits</span><span class="t-line"><span class="t-prompt">$</span> <span class="t-cursor" data-pausable></span></span></pre>
 </div>
 
 <style is:global>
@@ -28,9 +28,8 @@
     background: linear-gradient(180deg, var(--mint) 0%, var(--lilac) 50%, var(--peach) 100%);
   }
 
-  /* Largeur fixée sur les 40 caractères de la ligne la plus longue (0,6em par caractère
-     en IBM Plex Mono) : le rail et le bloc ne bougent jamais pendant la frappe, et le
-     texte complet tient sur les écrans mobiles grâce à une taille proportionnelle. */
+  /* Largeur calée sur 40 caractères : le bloc ne doit pas bouger pendant la frappe ;
+     sur mobile, la taille suit la largeur disponible. */
   .terminal__art {
     font: inherit;
     font-size: clamp(0.6875rem, 2.7vw, 0.875rem);

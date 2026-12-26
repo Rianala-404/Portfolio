@@ -25,7 +25,7 @@ Le problème concret à résoudre, en une ou deux phrases. Ce que la personne ch
 
 ## Ce que j'ai construit
 
-La solution, vue de l'utilisateur : les écrans, les parcours, les fonctionnalités clés. Ce qui a été livré.
+La solution, vue de l'utilisateur : les écrans, les parcours, les fonctionnalités clés. Ce que tu as livré.
 
 ## Choix techniques
 

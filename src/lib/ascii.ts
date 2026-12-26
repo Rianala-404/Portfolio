@@ -6,10 +6,7 @@ const TONES = {
   p: 'ascii-peach',
 } as const;
 
-/**
- * Transforme une trame ASCII balisée en HTML.
- * Jetons : {f}…{/} filet, {i}…{/} encre, {m}…{/} menthe, {l}…{/} lilas, {p}…{/} pêche.
- */
+// Remplace les jetons {f}, {i}, {m}, {l}, {p} par des <span> colorés.
 export function renderAscii(source: string): string {
   const escaped = source.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
 

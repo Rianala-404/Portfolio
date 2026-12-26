@@ -51,7 +51,7 @@ const { number } = Astro.props;
     line-height: 0.78;
   }
 
-  /* Lettrine alignée sur 3 lignes de texte (Chrome, Safari, Firefox récents). */
+  /* Lettrine : 3 lignes sur desktop, 2 sur mobile. */
   @supports (initial-letter: 3) {
     .about__prose > p:first-of-type::first-letter {
       float: none;

@@ -1,5 +1,4 @@
-// Serveur statique minimal pour les tests locaux et la CI.
-// Sert `dist/` en appliquant les en-têtes de `dist/_headers` (comme Cloudflare Pages).
+// Sert dist/ avec les en-têtes de dist/_headers, comme Cloudflare Pages (tests locaux + CI).
 
 import { readFile, stat } from 'node:fs/promises';
 import { createServer } from 'node:http';

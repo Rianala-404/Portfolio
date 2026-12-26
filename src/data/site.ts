@@ -1,6 +1,6 @@
 export const site = {
   name: 'Rianala',
-  role: 'Développeur & consultant informatique freelance',
+  role: 'Développeur & consultant freelance',
   url: 'https://rianala-portfolio.pages.dev',
   email: 'mamitiana.rianalaa@gmail.com',
   mailtoSubject: 'Bonjour Rianala, parlons de mon projet',
@@ -11,7 +11,7 @@ export const site = {
 } as const;
 
 export const meta = {
-  title: 'Rianala — Développeur & consultant informatique freelance',
+  title: 'Rianala — Développeur & consultant freelance',
   description:
     'Sites et applications web, applications mobiles, refonte et conseil informatique\u00a0: des outils numériques sur mesure. Disponible pour des missions freelance.',
   socialDescription:
@@ -20,10 +20,10 @@ export const meta = {
 } as const;
 
 export const hero = {
-  eyebrow: 'Développeur & consultant informatique freelance',
+  eyebrow: 'Développeur & consultant freelance',
   titleLead: 'Bonjour, moi c’est',
   titleName: 'Rianala.',
-  lead: 'Je conçois des outils numériques sur mesure — sites et applications web, applications mobiles, refonte d’outils existants — pour les structures qui veulent une solution fiable, claire et bien faite.',
+  lead: 'Je conçois des sites, des applications web et mobiles sur mesure, et je remets à niveau les outils existants. Vous obtenez un outil fiable, que vous pouvez reprendre facilement.',
   secondaryCta: 'Voir comment je travaille',
   micro: 'Réponse sous 48 h ouvrées · Premier échange sans engagement',
 } as const;
@@ -115,7 +115,7 @@ export const aboutIntro = {
 
 export const aboutParagraphs = [
   'Je m’appelle Rianala. J’ai obtenu ma licence en développement web à IT University en 2025, et je poursuis aujourd’hui un master en intelligence artificielle et big data avec l’ESTIA et Datum Academy — une formation entièrement en ligne qui me permet de travailler à temps plein en parallèle.',
-  'Aujourd’hui, je suis développeur et consultant informatique freelance\u00a0: je vous aide à choisir la bonne solution — site, application web, application mobile, refonte d’un existant — avant de la construire avec vous.',
+  'Aujourd’hui, je suis développeur et consultant freelance\u00a0: je vous aide à choisir la bonne solution — site, application web, application mobile, refonte d’un existant — avant de la construire avec vous.',
   'J’ai fait mes premières armes en entreprise lors d’un stage de trois mois chez Alpha Ciment Madagascar, comme développeur full-stack.',
   'Ce qui me plaît dans ce métier ? Partir d’un problème concret — un tableur devenu ingérable, un site qui ne reflète plus l’activité, une idée encore floue — et en faire un outil qui fonctionne vraiment, que les gens ont envie d’utiliser.',
   'Ce que vous pouvez attendre de moi : des échanges directs, sans jargon ; des étapes visibles, pour que vous sachiez toujours où avance votre projet ; et du code que vous pourrez reprendre facilement, avec des choix que je sais expliquer.',
@@ -220,7 +220,7 @@ export const legal = {
     {
       title: 'Éditeur du site',
       paragraphs: [
-        'ANDRIAMANANTENA Mamitiana Rianala, développeur et consultant informatique freelance.',
+        'ANDRIAMANANTENA Mamitiana Rianala, développeur et consultant freelance.',
         'Résidant à Madagascar. Activité professionnelle non encore immatriculée à ce jour : aucun numéro d’identification d’entreprise n’est disponible. Ces mentions seront complétées dès l’immatriculation.',
         'Contact : mamitiana.rianalaa@gmail.com (aucune adresse postale n’est publiée).',
       ],
@@ -253,7 +253,7 @@ export const legal = {
 export const projectsIntro = {
   label: 'Projets',
   title: 'Ce que j’ai construit',
-  lead: 'Des projets conçus de bout en bout et racontés en détail : le contexte, les choix techniques, ce que ça a changé et ce que j’en ai appris.',
+  lead: 'J’y raconte mes projets de bout en bout : le contexte, les choix techniques, ce que ça a changé et ce que j’en ai appris.',
   cardCta: 'Lire l’étude de cas',
 } as const;
 

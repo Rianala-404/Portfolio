@@ -7,14 +7,7 @@ interface Props {
 
 const { name } = Astro.props;
 
-/**
- * Trois scènes ASCII animées, une par prestation. Toutes les trames font
- * exactement 17 colonnes sur 7 lignes (mêmes dimensions, même encombrement) :
- * - « terminal » : une fenêtre de navigateur où s’écrit « web » ;
- * - « mobile » : un téléphone dont l’écran affiche « APP » (les lettres se tapent, puis une étincelle s’allume) ;
- * - « spark » : une refonte (v1 → v2) dont la barre de progression se remplit.
- * Les jetons `{f}…{/}` etc. deviennent des <span> colorés au rendu.
- */
+// Trois scènes ASCII de 17 × 7 caractères (4 trames), une par prestation.
 const framesByIcon: Record<Props['name'], string[]> = {
   terminal: [
     `{f}.---------------.{/}
